@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+    
+        <record id="fomco_view_tree" model="ir.ui.view">
+            <field name="name">stock.picking.delivery.tree.inherit.mrp</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                   <field name="mrp_status" decoration-success="mrp_status == 'done'"
+                       decoration-info="mrp_status == 'partial'" decoration-warning="mrp_status == 'none'"
+                       widget="badge"/>
+                </xpath>
+            </field>
+        </record>
+    
+    </data>
+    
+</odoo>

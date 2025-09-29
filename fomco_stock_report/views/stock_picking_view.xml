@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Make order_type field always visible in stock.picking form view -->
+    <record id="view_picking_form_inherit_fomco" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.fomco</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="sales_manufacturing_specs.stock_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_type']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

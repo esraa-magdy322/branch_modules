@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fomco_delivery_slip_report_pdf_fomco_delivery_slip_report_pdf,fomco_delivery_slip_report_pdf.fomco_delivery_slip_report_pdf,model_fomco_delivery_slip_report_pdf_fomco_delivery_slip_report_pdf,base.group_user,1,1,1,1

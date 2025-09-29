@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="fomco_header_template">
+            <div style="width: 100%; border: 1px solid black; border-radius: 8px; padding: 10px; font-size:14px; text-align: center;">
+                <table style="width: 100%; border-collapse: collapse;" class="">
+                    <tr>
+                        <!-- Left Section (English) -->
+                        <td style="width: 40%; text-align: center; vertical-align: top;">
+                            <h1 style="color:#6cc1ed; margin: 0;">Foamco</h1>
+                            <p style="font-weight:bold; margin: 0;">Ahmed A. Abu Lessa factory</p>
+                            <p style="font-weight:bold; margin: 0;">For Foam Mattresses &amp; Bedding Accessories</p>
+                            <p style="margin: 0;">Lic. No. 25673 - C.R. 4030250072</p>
+                            <p style="margin: 0;">VAT NO. 302157119900003</p>
+                            <p style="margin: 0;">Uni Filed : 920028774</p>
+                        </td>
+
+                        <!-- Center Section (Logo) -->
+                        <td style="width: 20%; text-align: center; vertical-align: middle;">
+                            <img t-att-src="'/fomco_purchase_order_pdf/static/description/icon.jpg'" height="100" width="100"/>
+                        </td>
+
+                        <!-- Right Section (Arabic) -->
+                        <td style="width: 40%; text-align: center; vertical-align: top;">
+                            <h1 style="color:#6cc1ed; margin: 0;">فومكو</h1>
+                            <p style="font-weight:bold; margin: 0;">مصنع أحمد عبدالرحمن أبو لسه</p>
+                            <p style="font-weight:bold; margin: 0;">للإسفنج واﻷثاث والمراتب ومستلزمات النوم</p>
+                            <t t-set="arabic_digits" t-value="'٠١٢٣٤٥٦٧٨٩'" />
+                            <p style="margin: 0;">ترخيص صناعي <span>25673</span> س.ت <span>
+                                <t t-esc="''.join(arabic_digits[int(d)] for d in '4030250072')" />
+                            </span></p>
+                            <p style="margin: 0;">الرقم الضريبي <span>
+                                <t t-esc="''.join(arabic_digits[int(d)] for d in '302157119900003')" />
+                            </span></p>
+                            <p style="margin: 0;">الرقم الموحد <span>
+                                <t t-esc="''.join(arabic_digits[int(d)] for d in '920028774')" />
+                            </span></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </template>
+    </data>
+</odoo>

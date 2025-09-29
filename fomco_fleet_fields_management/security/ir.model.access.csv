@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fomco_fleet_fields_managment_fomco_fleet_fields_managment,fomco_fleet_fields_managment.fomco_fleet_fields_managment,model_fomco_fleet_fields_managment_fomco_fleet_fields_managment,base.group_user,1,1,1,1

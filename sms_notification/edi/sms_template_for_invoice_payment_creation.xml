@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="sms_template_for_invoice_payment_send_creation" model="wk.sms.template">
+            <field name="name">SMS notification to customer when invoice payment(send) gets posted</field>
+            <field name="condition">payment_send_creation</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="sms_body_html"><![CDATA[
+                Hello {{object.partner_id.name}}, Invoice created
+                Invoice Status: {{object.state}},
+                Invoice number: {{object.name}},
+                Invoice payment type: Send,
+                Invoice total: {{object.amount}} {{object.currency_id.name}},
+                Invoice creation date: {{object.date}}
+                ]]>
+            </field>
+        </record>
+
+        <record id="sms_template_for_invoice_payment_receive_creation" model="wk.sms.template">
+            <field name="name">SMS notification to customer when invoice payment(receive) gets posted</field>
+            <field name="condition">payment_receive_creation</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="sms_body_html"><![CDATA[
+                Hello {{object.partner_id.name}}, Invoice created
+                Invoice Status: {{object.state}},
+                Invoice number: {{object.name}},
+                Invoice payment type: Receive,
+                Invoice total: {{object.amount}} {{object.currency_id.name}},
+                Invoice creation date: {{object.date}}
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

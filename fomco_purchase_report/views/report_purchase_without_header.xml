@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="custom_sale_report_without_header">
+           <t t-if="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id"/>
+            </t>
+            <t t-if="not o or not 'company_id' in o">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+
+            <div id="external_layout_header" class="header">
+                <div>
+                    <t t-if="env.company.name == 'شركة مصنع فوم للصناعة'">
+
+                        <img src="/fomco_invoice_report/static/images/foom_header.png" style="width:100%;height:150px;margin-top:0px" alt="Header"/>
+                    </t>
+                    <t t-else="">
+                        <img src="/fomco_invoice_report/static/images/header.png" style="width:100%;height:150px;margin-top:0px" alt="Header"/>
+
+                    </t>
+                </div>
+            </div>
+            <div class="footer o_standard_footer">
+                <div>
+                    <t t-if="env.company.name == 'شركة مصنع فوم للصناعة'">
+
+                        <img src="/fomco_invoice_report/static/images/foom_footer.png" style="width:100%;" alt="Footer"/>
+                    </t>
+                    <t t-else="">
+                        <img src="/fomco_invoice_report/static/images/sponge.png" style="width:100%;" alt="Footer"/>
+
+                    </t>
+                </div>
+            </div>
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o"/>
+
+                <xpath expr="//div[hasclass='page']" position="replace">
+                    <div class="page" style="font-family: Almarai!important;">
+                        <table class="table table-sm" style="font-size: 12px;direction: ltr;">
+                          <colgroup>
+
+                                <col width="40%"/>
+                                <col width="20%"/>
+                                <col width="40%"/>
+                            </colgroup>
+                            <tr>
+                              <td>
+                                <table class="table table-sm" style="direction: ltr;font-size: 12px;border: 1px solid black;">
+                                    <colgroup>
+                                        <col width="60%"/>
+                                        <col width="40%"/>
+                                    </colgroup>
+                                    <tbody>
+
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-top: 1px solid black;border-bottom: 1px solid black;">
+                                                <strong t-esc="o.name"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-top: 1px solid black;border-bottom: 1px solid black;">
+                                                <strong> : رقم أمر البيع</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-esc="o.picking_type_id.name"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : المستودع</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black;">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-esc="o.date_planned"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : تاريخ الاستلام</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-field="o.user_id.name"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong>: إسم البائع </strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px">
+                                                <strong t-field="o.user_id.mobile"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px">
+                                                <strong> : رقم جوال البائع</strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td/>
+                            <td>
+                                <table class="table table-sm" style="direction: ltr;font-size: 12px;border: 1px solid black;">
+                                    <colgroup>
+                                        <col width="60%"/>
+                                        <col width="40%"/>
+                                    </colgroup>
+                                    <tbody>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-top: 1px solid black;border-bottom: 1px solid black;">
+                                                <strong t-field="o.date_order"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-top: 1px solid black;border-bottom: 1px solid black;">
+                                                <strong> : التاريخ</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-field="o.partner_id.name"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : إسم العميل</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-field="o.partner_id.mobile"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : رقم جوال العميل</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-field="o.partner_id.street"/>
+                                                <t t-if="o.partner_id.street">
+                                                    <span> , </span>
+                                                </t>
+                                                <strong t-field="o.partner_id.street2"/>
+                                                <t t-if="o.partner_id.street2">
+                                                    <span> , </span>
+                                                </t>
+                                                <strong t-field="o.partner_id.city"/>
+                                                <t t-if="o.partner_id.city">
+                                                    <span> , </span>
+                                                </t>
+                                                <t t-if="o.partner_id.country_id">
+                                                    <span> , </span>
+                                                </t>
+                                                <strong t-field="o.partner_id.country_id"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : عنوان العميل</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="border: 1px solid black">
+                                            <td style="text-align: center;vertical-align: middle;padding:0px;border-bottom: 1px solid black;">
+                                                <strong t-field="o.partner_id.vat"/>
+                                            </td>
+                                            <td style="text-align: right;padding-right:10px;border-bottom: 1px solid black;">
+                                                <strong> : الرقم الضريبي للعميل</strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                            </tr>
+                            </table>
+
+                        <table class="table table-sm" style="font-size: 12px;direction: ltr;">
+                            <colgroup>
+                                <!--Category-->
+                                <col width="15%"/>
+                                <!--Product-->
+                                <col width="20%"/>
+                                <!--Description-->
+                                <col width="20%"/>
+                                <col width="5%"/>
+                                <col width="5%"/>
+                                <col width="5%"/>
+                                <col width="10%"/>
+                                <col width="10%"/>
+                                <col width="10%"/>
+                            </colgroup>
+                            <thead>
+                                <tr style="border:1px solid #54394c;">
+                                    <th class="text-center" style="background-color:#dde0e2 !important;color:#54394c !important;vertical-align: middle;border:1px solid #54394c">
+                                        اسم الصنف
+                                        <br/>
+                                        item name
+                                    </th>
+                                    <th class="text-center" style="background-color:#dde0e2 !important;color:#54394c !important;vertical-align: middle;border:1px solid #54394c">
+                                        البيان
+                                        <br/>
+                                        Description
+                                    </th>
+                                    <th class="text-center" style="background-color:#dde0e2 !important;color:#54394c !important;vertical-align: middle;border:1px solid #54394c">
+                                        الكمية
+                                        <br/>
+                                        Quantity
+                                    </th>
+                                    <th class="text-center" style="background-color:#dde0e2 !important;color:#54394c !important;vertical-align: middle;border:1px solid #54394c">
+                                        سعر الوحدة
+                                        <br/>
+                                        Unit Price
+                                    </th>
+                                    <th class="text-center" style="background-color:#dde0e2 !important;color:#54394c !important;vertical-align: middle;border:1px solid #54394c;direction: rtl;">
+                                        <span style="direction: rtl;">الاجمالي</span>
+                                        <br/>
+                                        <span style="direction: ltr!important;">Amount</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="invoice_tbody">
+
+                                <tr t-foreach="o.order_line" t-as="l">
+                                    <td class="text-center" style="border:1px solid #54394c">
+                                        <span t-field="l.product_id.name"/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid #54394c">
+                                        <span t-field="l.name"/>
+                                    </td>
+
+                                    <td class="text-center" style="border:1px solid #54394c">
+                                        <t t-if="l.product_qty">
+                                            <span t-field="l.product_qty"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="zero"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid #54394c">
+                                        <span t-field="l.price_unit" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;}"/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid #54394c">
+                                        <span t-field="l.price_subtotal" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row" style="font-size: 12px;page-break-inside: avoid; text-align: center;">
+                            <div class="col-1 text-center">
+                            </div>
+                            <div class="col-10">
+                                <table class="table table-condensed">
+                                    <colgroup>
+                                        <col width="40%"/>
+                                        <col width="20%"/>
+                                        <col width="40%"/>
+                                    </colgroup>
+                                    <t t-set="tax_totals" t-value="json.loads(o.tax_totals)"/>
+                                    <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
+                                      <tr class="border-black">
+                                                    <td class="text-right" style="padding:0px;direction: rtl;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                        <strong>الصافي قبل الضريبة</strong>
+                                                    </td>
+                                                    <td class="text-center" style="padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                        <span t-esc="subtotal['formatted_amount']"/>
+                                                    </td>
+                                                    <td class="text-left" style="direction: ltr;padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                        <strong>Total Taxable Amount (Excluding VAT)</strong>
+                                                    </td>
+                                      </tr>
+
+                                      <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
+                                      <t t-foreach="tax_totals['groups_by_subtotal'][subtotal_to_show]" t-as="amount_by_group">
+                                          <tr class="border-black">
+                                            <td class="text-right" style="padding:0px;direction: rtl;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                <strong>ضريبة القيمة المضافة</strong>
+                                            </td>
+                                            <td class="text-center" style="padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                <span t-esc="amount_by_group['formatted_tax_group_amount']"/>
+                                            </td>
+                                            <td class="text-left" style="direction: ltr;padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                                <strong>Total VAT</strong>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                  </t>
+
+                                    <tr class="border-black">
+                                        <td class="text-right" style="padding:0px;direction: rtl;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                            <strong>الصافي</strong>
+                                        </td>
+                                        <td class="text-center" style="padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                            <span t-esc="tax_totals['formatted_amount_total']"/>
+                                        </td>
+                                        <td class="text-left" style="direction: ltr;padding:0px;border-top: none!important;border-bottom:1px solid #0d3543;">
+                                            <strong>NET</strong>
+                                        </td>
+                                    </tr>
+
+
+                                </table>
+                            </div>
+                            <div class="col-1 text-center">
+                            </div>
+                        </div>
+
+                        <br/>
+                        <div class="row" style="font-size: 12px;page-break-inside: avoid;">
+                            <div class="col-4">
+                                <strong>Received by : أستلمت بواسطة</strong>
+                            </div>
+                            <div class="col-4">
+                                <strong>Checked by : روجعت بواسطة</strong>
+                            </div>
+                            <div class="col-4">
+                                <strong>Prepared by: أعدت بواسطة</strong>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="row" style="font-size: 12px;page-break-inside: avoid;">
+                            <div class="col-4">
+                                <strong>تم الاطلاع على الشروط والأحكام في الخلف</strong>
+                            </div>
+                            <div class="col-4"/>
+                            <div class="col-4"/>
+                        </div>
+                        <p style="page-break-after:always;"/>
+
+                        <h4 style="text-align: center;">
+                            <strong>
+                                <u>
+                                    الشروط والأحكام
+                                </u>
+                            </strong>
+                        </h4>
+
+                        </div>
+                </xpath>
+            </t>
+        </template>
+       
+        <record id="action_report_saleorder_without_header" model="ir.actions.report">
+            <field name="name">Quotation / Order Without Header</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">fomco_sale_report.report_saleorder_without_header</field>
+            <field name="report_file">fomco_sale_report.report_saleorder_without_header</field>
+            <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation - %s' % (object.name)) or 'Order - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="paperformat_id" ref="fomco_sale_report.sale_report_paperformat"/>
+            <field name="binding_type">report</field>
+        </record>
+        <template id="report_saleorder_without_header">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="fomco_sale_report.custom_sale_report_without_header" t-lang="doc.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,160 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_eos" model="ir.sequence">
+            <field name="name">EOS Sequence</field>
+            <field name="code">eos</field>
+            <field name="active">TRUE</field>
+            <field name="prefix">EOS/</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+    <record id="end_of_service_tree" model="ir.ui.view">
+        <field name="name">End Of Service List</field>
+        <field name="model">end.of.service</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'cancel'" decoration-info="state == 'draft'"
+                  decoration-success="state == 'paid'" string="End Of Service">
+                <field name="employee_id"/>
+                <field name="eos_type"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="end_of_service_form" model="ir.ui.view">
+        <field name="name">End Of Service Form</field>
+        <field name="model">end.of.service</field>
+        <field name="arch" type="xml">
+            <form string="End Of Service">
+                <header>
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                             invisible = "[('state','!=','draft')] "
+                            class="oe_highlight"/>
+                    <button name="action_paid"
+                            string="Payment"
+                            type="object"
+                             invisible = "[('state','!=','approved')] "
+                            class="oe_highlight"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-danger"
+                             invisible = "[('state','!=','approved')] "
+                    />
+                    <button name="set_to_draft"
+                            string="Set To Draft"
+                            type="object"
+                            class="btn-danger"
+                             invisible = "[('state','in',['draft','paid'])] "
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="sequence" readonly="1" force_save="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="employee_id"  readonly = "[('state','!=','draft')] "/>
+                    </group>
+                    <notebook>
+                        <page string="Personal Info">
+                            <group>
+                                <group>
+                                    <field name="barcode"  readonly = "[('state','!=','draft')] "/>
+                                    <field name="joining_date" force_save="1"/>
+                                    <field name="job_id" force_save="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Financial Info">
+                            <group>
+                                <group>
+                                    <field name="basic_salary" readonly="1" force_save="1"/>
+                                    <field name="home_allowance" readonly="1" force_save="1"/>
+                                    <field name="transportation_allowance" readonly="1" force_save="1"/>
+                                    <field name="other_allowance" readonly="1" force_save="1"/>
+                                </group>
+                                <group>
+                                    <field name="total_salary" readonly="1" force_save="1"/>
+                                    <field name="day_wage" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Vacation Details">
+                            <group>
+                                <field name="prev_year_balance" readonly="1" force_save="1"/>
+                                <field name="accrual_until_last_day" readonly="1" force_save="1"/>
+                                <field name="remaining_balance" readonly="1" force_save="1"/>
+                            </group>
+                        </page>
+                        <page string="Other Details">
+                            <group>
+                                <group>
+                                    <field name="date" string="Last working Date"
+                                            readonly = "[('state','!=','draft')] "/>
+                                    <field name="category_ids" widget="many2many_tags"/>
+                                    <field name="reason"/>
+                                </group>
+                                <group>
+                                    <field name="no_of_years"/>
+                                    <field name="eos_type"  readonly = "[('state','!=','draft')] "/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Statement Of Earning">
+                            <group>
+                                <group>
+                                    <field name="eos_ind_for_service_per" readonly="1" force_save="1"/>
+                                    <field name="fixed_bonus" readonly="1" force_save="1"/>
+                                    <field name="accrued_vacation_balance_payment" readonly="1" force_save="1"/>
+                                </group>
+                                <group>
+                                    <field name="total_earnings" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Statement Of Deductions">
+                        </page>
+                        <page string="Loans"  invisible = "[('is_have_loans','=','False')] ">
+                            <field name="is_have_loans" invisible="1"/>
+                            <field name="loan_ids" readonly="1" force_save="1"/>
+                        </page>
+                        <page string="Custody"  invisible = "[('is_have_custody','=','False')] ">
+                            <field name="is_have_custody" invisible="1"/>
+                            <field name="custody_ids" readonly="1" force_save="1"/>
+                        </page>
+                        <page string="Financial Summary">
+                            <group>
+                                <field name="total_earnings" readonly="1" />
+                                <!--                            statement of deduction-->
+                                <field name="total_loan_balance"/>
+                                <field name="bonus"  readonly = "[('state','!=','draft')] "/>
+                                <field name="deduction"  readonly = "[('state','!=','draft')] "/>
+                                <field name="totals"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="end_of_service_action" model="ir.actions.act_window">
+        <field name="name">End Of Service</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">end.of.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="end_of_service_menuitem_id" name="End Of Service" parent="hr.menu_hr_root"
+              action="end_of_service_action" sequence="96" groups="hr.group_hr_manager"/>
+</odoo>

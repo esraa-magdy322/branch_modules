@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="fomco_fields_management_group_category_access" model="ir.module.category">
+            <field name="name">Some fields in stock picking can be updated in done state</field>
+            <field name="description">Access control for stock picking can be updated in done state</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="fomco_fields_management_allow_update_some_fields_group" model="res.groups">
+            <field name="name">Allow update stock picking in case done state</field>
+            <field name="category_id" ref="fomco_fields_management.fomco_fields_management_group_category_access"/>
+        </record>
+    </data>
+</odoo>

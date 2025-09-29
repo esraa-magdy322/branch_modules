@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Override the problematic template with updated XPath syntax -->
+    <template id="theme_frontend_footer" inherit_id="web.frontend_layout">
+        <xpath expr="//div[contains(@class, 'o_footer_copyright')]" position="replace">
+            <section class="pb-5 o_footer_copyright">
+                <div class="container">
+                    <div class="row text-right">
+                        <div class="col-lg-12">
+                            <!-- Copyright -->
+                            <div class="text-center text-grey">
+                                <small>
+                                    <a href="#">Done with love @ CityArt -</a> © 2025 all rights are reserved
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+    
+    <!-- Fix for Ceclass Cart view -->
+    <template id="ceclass_cart_fix" inherit_id="website_sale.cart" priority="99">
+        <xpath expr="//div[contains(@class, 'oe_cart')]" position="attributes">
+            <attribute name="class" add="oe_cart" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for coupon_form view -->
+    <template id="coupon_form_fix" inherit_id="website_sale.cart" priority="99">
+        <xpath expr="//div[contains(@class, 'coupon_form')]" position="attributes">
+            <attribute name="class" add="coupon_form" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for Foamco PriceList view -->
+    <template id="foamco_pricelist_fix" inherit_id="website_sale.products" priority="99">
+        <xpath expr="//div[contains(@class, 'products_pager')]" position="attributes">
+            <attribute name="class" add="products_pager" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for Foamco Shop view -->
+    <template id="foamco_shop_fix" inherit_id="website_sale.products" priority="99">
+        <xpath expr="//div[contains(@class, 'oe_website_sale')]" position="attributes">
+            <attribute name="class" add="oe_website_sale" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for product_comment view -->
+    <template id="product_comment_fix" inherit_id="website_sale.product" priority="99">
+        <xpath expr="//div[contains(@class, 'product_comment')]" position="attributes">
+            <attribute name="class" add="product_comment" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for Select Quantity view -->
+    <template id="select_quantity_fix" inherit_id="website_sale.product" priority="99">
+        <xpath expr="//div[contains(@class, 'css_quantity')]" position="attributes">
+            <attribute name="class" add="css_quantity" separator=" "/>
+        </xpath>
+    </template>
+    
+    <!-- Fix for nav-item hasclass occurrences across different templates -->
+    <template id="nav_item_fix" inherit_id="website.layout" priority="99">
+        <xpath expr="//li[contains(@class, 'nav-item')]" position="attributes">
+            <attribute name="class" add="nav-item" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

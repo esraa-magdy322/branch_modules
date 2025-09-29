@@ -1,0 +1,25 @@
+<odoo>
+    <record id="update_wizard" model="ir.ui.view">
+        <field name="name">Update MRP</field>
+        <field name="model">update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Details">
+                <group>
+                    <group>
+                        <field name="product_cloth"/>
+                        <field name="product_color"/>
+                        <!-- <field name="product_pin"/> -->
+                    </group>
+                    <group>
+                        <field name="dimensions_furniture"/>
+                        <field name="note"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Submit Updates" name="update_mrp" type="object"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

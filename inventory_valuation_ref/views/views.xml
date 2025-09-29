@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="stock_valuation_layer_inherit" model="ir.ui.view">
+            <field name="name">stock_valuation_layer_inherit</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list/field[@name='create_date']" position="after">
+                    <field name="stock_ref"/>
+                </xpath>
+                <xpath expr="//list/field[@name='value']" position="attributes">
+                    <attribute name="groups">inventory_valuation_ref.inventory_manager</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

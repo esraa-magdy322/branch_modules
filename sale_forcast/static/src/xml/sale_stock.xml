@@ -1,0 +1,40 @@
+<templates>
+    <t t-name="sale_forcast.qtyAtDate" owl="1">
+        <div t-if="props.record.data.display_qty_widget !== false">
+            <a tabindex="0" 
+               t-attf-class="fa fa-info {{ calcData.forecasted_issue ? 'text-danger' : 'text-primary' }}"
+               t-on-click="showPopup"/>
+        </div>
+    </t>
+    <t t-name="sale_forcast.QtyDetailPopOver" owl="1">
+        <table class="table table-borderless table-sm">
+            <tbody>
+                <t t-if="!props.record.data.is_mto and ['draft', 'sent'].includes(props.record.data.state)">
+                    <tr>
+                        <td><strong>Free Stock</strong><br /><small>On <span t-esc="props.calcData.delivery_date"/></small></td>
+                        <td><b t-esc="props.record.data.free_stock_qty_forcast"/>
+                        <t t-esc="props.record.data.product_uom[1]"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>On Hand</strong><br /><small>All planned operations included</small></td>
+                        <td><b t-esc="props.record.data.on_hand_qty_forcast" t-attf-class="{{!props.calcData.will_be_fulfilled ? 'text-danger': ''}}"/>
+                        <t t-esc="props.record.data.product_uom[1]"/></td>
+                    </tr>
+                </t>
+                <tr>
+                    <td colspan="2">
+                        <button class="btn btn-link action_open_forecast" t-on-click="openForecast">View Forecast</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="sale_forcast.DelayAlertWidget" owl="1">
+        <p>The delivery
+            <t t-foreach="late_elements" t-as="late_element">
+                <a t-esc="late_element.name" href="#" t-att-element-id="late_element.id" t-att-element-model="model"/>,
+            </t> will be late.
+        </p>
+    </t>
+</templates>

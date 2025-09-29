@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="fomco_fields_management_stock_picking_inherit_view_form" model="ir.ui.view">
+            <field name="name">fomco.fields.management.stock.picking.inherit.view.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="salesperson_user_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="salesperson_user_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                </xpath>
+
+                <xpath expr="//field[@name='owner_id']" position="after">
+                    <field name="driver_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="driver_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible1_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible1_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible2_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible2_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible3_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible3_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible4_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="installer_responsible4_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="fleet_vehicle_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="fleet_vehicle_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="license_plate"/>
+                    <field name="truck_number_plate" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="truck_number_plate" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="loading_supervisor_partner_id" readonly="state == 'done'" groups="!fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                    <field name="loading_supervisor_partner_id" groups="fomco_fields_management.fomco_fields_management_allow_update_some_fields_group"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="fomco_fields_management_stock_picking_inherit_view_search" model="ir.ui.view">
+            <field name="name">fomco.fields.management.stock.picking.inherit.view.search</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='draft']" position="before">
+                    <filter name="salesperson_user_id" string="Sales person" domain="[('salesperson_user_id', '!=', False)]"/>
+                    <filter name="driver_id" string="Driver" domain="[('driver_id', '!=', False)]"/>
+                    <filter name="installer_responsible1_id" string="Installer Responsible 1" domain="[('installer_responsible1_id', '!=', False)]"/>
+                    <filter name="installer_responsible2_id" string="Installer Responsible 2" domain="[('installer_responsible2_id', '!=', False)]"/>
+                    <filter name="installer_responsible3_id" string="Installer Responsible 3" domain="[('installer_responsible3_id', '!=', False)]"/>
+                    <filter name="installer_responsible4_id" string="Installer Responsible 4" domain="[('installer_responsible4_id', '!=', False)]"/>
+                    <filter name="fleet_vehicle_id" string="Vehicle" domain="[('fleet_vehicle_id', '!=', False)]"/>
+                    <filter name="license_plate" string="License Plate" domain="[('license_plate', '!=', False)]"/>
+                    <filter name="truck_number_plate" string="Truck number plate" domain="[('truck_number_plate', '!=', False)]"/>
+                    <filter name="loading_supervisor_partner_id" string="Loading supervisor" domain="[('loading_supervisor_partner_id', '!=', False)]"/>
+                    <separator/>
+                </xpath>
+
+                <xpath expr="//search//group//filter[@name='status']" position="before">
+                    <filter name="salesperson_user_id" string="Sales person" domain="[]" context="{'group_by': 'salesperson_user_id'}"/>
+                    <filter name="driver_id" string="Driver" domain="[]" context="{'group_by': 'driver_id'}"/>
+                    <filter name="installer_responsible1_id" string="Installer Responsible 1" domain="[]" context="{'group_by': 'installer_responsible1_id'}"/>
+                    <filter name="installer_responsible2_id" string="Installer Responsible 2" domain="[]" context="{'group_by': 'installer_responsible2_id'}"/>
+                    <filter name="installer_responsible3_id" string="Installer Responsible 3" domain="[]" context="{'group_by': 'installer_responsible3_id'}"/>
+                    <filter name="installer_responsible4_id" string="Installer Responsible 4" domain="[]" context="{'group_by': 'installer_responsible4_id'}"/>
+                    <filter name="fleet_vehicle_id" string="Vehicle" domain="[]" context="{'group_by': 'fleet_vehicle_id'}"/>
+                    <filter name="license_plate" string="License Plate" domain="[]" context="{'group_by': 'license_plate'}"/>
+                    <filter name="truck_number_plate" string="Truck number plate" domain="[]" context="{'group_by': 'truck_number_plate'}"/>
+                    <filter name="loading_supervisor_partner_id" string="Loading supervisor" domain="[]" context="{'group_by': 'loading_supervisor_partner_id'}"/>
+                    <separator/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

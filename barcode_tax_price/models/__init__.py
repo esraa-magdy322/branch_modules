@@ -1,0 +1,1 @@
+from . import product_template_final_sale_price

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sms_notification.dashboard" owl="1">
+        <div class="o_sms_dashboard p-3">
+            <!-- Top counters row -->
+            <div class="row mb-4 bg-white shadow-sm rounded p-2">
+                <div class="col" t-on-click="onFilterByTotal">
+                    <div class="d-flex align-items-center p-2">
+                        <div class="me-3 dashboard-icon bg-primary bg-opacity-25 rounded p-3">
+                            <i class="fa fa-envelope fs-4 text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted">Total Messages</div>
+                            <div class="fs-2 fw-bold"><t t-esc="state.total"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col" t-on-click="onFilterBySent">
+                    <div class="d-flex align-items-center p-2">
+                        <div class="me-3 dashboard-icon bg-success bg-opacity-25 rounded p-3">
+                            <i class="fa fa-paper-plane fs-4 text-success"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted">Sent Messages</div>
+                            <div class="fs-2 fw-bold"><t t-esc="state.sent"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col" t-on-click="onFilterByDelivered">
+                    <div class="d-flex align-items-center p-2">
+                        <div class="me-3 dashboard-icon bg-info bg-opacity-25 rounded p-3">
+                            <i class="fa fa-check fs-4 text-info"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted">Delivered Messages</div>
+                            <div class="fs-2 fw-bold"><t t-esc="state.delivered"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col" t-on-click="onFilterByUndelivered">
+                    <div class="d-flex align-items-center p-2">
+                        <div class="me-3 dashboard-icon bg-warning bg-opacity-25 rounded p-3">
+                            <i class="fa fa-hourglass-half fs-4 text-warning"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted">Undelivered Messages</div>
+                            <div class="fs-2 fw-bold"><t t-esc="state.undelivered"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col" t-on-click="onFilterByFailed">
+                    <div class="d-flex align-items-center p-2">
+                        <div class="me-3 dashboard-icon bg-danger bg-opacity-25 rounded p-3">
+                            <i class="fa fa-times fs-4 text-danger"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted">Failed Messages</div>
+                            <div class="fs-2 fw-bold"><t t-esc="state.failed"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts section -->
+            <div class="row mb-4">
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="bg-white shadow-sm rounded p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0">Total SMS</h5>
+                            <div>
+                                <select class="form-select form-select-sm" t-on-change="onChangeLineFilter">
+                                    <option value="new">New</option>
+                                    <option value="7" selected="selected">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="line-chart-container" style="height: 250px;">
+                            <canvas t-ref="lineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="bg-white shadow-sm rounded p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0">Stages</h5>
+                            <div>
+                                <select class="form-select form-select-sm" t-on-change="onChangePieFilter">
+                                    <option value="all" selected="selected">All</option>
+                                    <option value="sent">Sent</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="undelivered">Undelivered</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="pie-chart-container" style="height: 250px;">
+                            <canvas t-ref="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SMS Gateways section -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="bg-white shadow-sm rounded p-3">
+                        <h5 class="mb-3">SMS Gateways</h5>
+                        <div class="row">
+                            <t t-foreach="state.gateways" t-as="gateway" t-key="gateway.id">
+                                <div class="col-md-6 mb-3">
+                                    <div class="border rounded p-3">
+                                        <div class="d-flex mb-3">
+                                            <div class="me-3">
+                                                <img t-if="gateway.image" t-att-src="gateway.image" class="img-fluid" style="max-width: 64px" alt="Gateway Logo"/>
+                                                <div t-else="" class="gateway-placeholder rounded bg-light d-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                                    <i class="fa fa-exchange-alt fs-4"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0"><t t-esc="gateway.name"/></h6>
+                                            </div>
+                                        </div>
+                                        <div class="row text-muted">
+                                            <div class="col-6">
+                                                <div>Sent</div>
+                                                <div class="fw-bold"><t t-esc="gateway.sent || 0"/></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div>Delivered</div>
+                                                <div class="fw-bold"><t t-esc="gateway.delivered || 0"/></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div>Undelivered</div>
+                                                <div class="fw-bold"><t t-esc="gateway.undelivered || 0"/></div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div>Failed</div>
+                                                <div class="fw-bold"><t t-esc="gateway.failed || 0"/></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action buttons -->
+            <div class="floating-actions position-fixed bottom-0 end-0 m-4">
+                <button class="btn btn-primary rounded-circle shadow p-3 me-2" title="Send SMS" t-on-click="onSendSms">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+                <button class="btn btn-secondary rounded-circle shadow p-3" title="Configuration" t-on-click="onConfig">
+                    <i class="fa fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

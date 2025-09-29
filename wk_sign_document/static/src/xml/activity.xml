@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="wk_sign_document.activity_item" owl="1">
+        <div class="o_mail_activity_action">
+            <button t-if="activity.can_sign" type="button" class="btn btn-sm btn-link o_activity_sign_button">
+                <i class="fa fa-pencil-square-o"/> Sign
+            </button>
+        </div>
+    </t>
+
+    <t t-name="wk_sign_document.activity_list" owl="1">
+        <div class="o_mail_activity wk_sign_doc_activity">
+            <div class="o_thread_message_sidebar">
+                <div class="o_thread_message_sidebar_image">
+                    <img t-att-src="imageUrl" alt="Avatar"/>
+                </div>
+            </div>
+            <div class="o_thread_message_core">
+                <div class="o_mail_info text-muted">
+                    <strong><t t-esc="userName"/></strong>
+                    <small class="o_mail_timestamp" t-esc="date"/>
+                </div>
+                <div class="o_mail_activity_action_buttons">
+                    <button class="btn btn-link btn-sm o_mark_as_done" type="button">
+                        <i class="fa fa-check"/> Mark as Done
+                    </button>
+                    <button t-if="canSign" class="btn btn-link btn-sm o_activity_sign_document" type="button">
+                        <i class="fa fa-pencil-square-o"/> Sign Document
+                    </button>
+                </div>
+                <div class="o_thread_message_content">
+                    <div class="o_thread_message_stars"/>
+                    <div class="o_thread_message_body">
+                        <div class="o_mail_activity_title">
+                            <t t-esc="summary"/>
+                        </div>
+                        <div class="o_mail_activity_note">
+                            <t t-esc="note"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

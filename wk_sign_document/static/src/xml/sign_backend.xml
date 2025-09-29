@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="wk_sign_document.sign_button">
+        <button type="button" class="btn btn-primary o_sign_document_button">
+            <i class="fa fa-pencil-square-o"></i> Sign Document
+        </button>
+    </t>
+
+    <t t-name="wk_sign_document.sign_request_kanban">
+        <div class="o_sign_request_kanban">
+            <div class="o_sign_request_content">
+                <div class="o_sign_request_name">
+                    <t t-esc="record.name.value"/>
+                </div>
+                <div class="o_sign_request_info">
+                    <div class="o_sign_request_state">
+                        <span t-attf-class="o_sign_request_state_badge badge badge-pill #{record.state.raw_value === 'sent' ? 'badge-warning' : (record.state.raw_value === 'signed' ? 'badge-success' : 'badge-secondary')}">
+                            <t t-esc="record.state.value"/>
+                        </span>
+                    </div>
+                    <div class="o_sign_request_parties" t-if="record.sign_request_ids.raw_value.length">
+                        <span><t t-esc="record.sign_request_ids.raw_value.length"/> parties</span>
+                    </div>
+                </div>
+            </div>
+            <div class="o_sign_request_footer">
+                <button type="button" class="btn btn-sm btn-primary o_sign_sign_now_button" t-if="record.state.raw_value !== 'signed'">
+                    Sign Now
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary o_sign_view_document_button">
+                    View
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="wk_sign_document.sign_dialog">
+        <div class="o_sign_dialog">
+            <div class="o_sign_dialog_header">
+                <h3>Sign Document: <t t-esc="documentName"/></h3>
+            </div>
+            <div class="o_sign_dialog_content">
+                <div class="o_sign_signature_area">
+                    <canvas id="o_sign_signature_canvas" width="600" height="200"></canvas>
+                </div>
+                <div class="o_sign_controls mt-3">
+                    <button type="button" class="btn btn-secondary o_sign_clear_button">
+                        <i class="fa fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </div>
+            <div class="o_sign_dialog_footer">
+                <button type="button" class="btn btn-primary o_sign_confirm_button">
+                    <i class="fa fa-check"></i> Confirm Signature
+                </button>
+                <button type="button" class="btn btn-secondary o_sign_cancel_button">
+                    <i class="fa fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

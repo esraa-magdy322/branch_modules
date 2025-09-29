@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View to Modify it -->
+        <record id="view_warehouse" model="ir.ui.view">
+            <field name="name">stock.warehouse.form</field>
+            <field name="model">stock.warehouse</field>
+            <field name="inherit_id" ref="stock.view_warehouse"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='code']" position="after">
+                    <field name="max_delivery_date"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Allowed Cities">
+                        <field name="states_ids">
+                            <list editable="bottom">
+                                <field name="name"/>
+<!--                                <field name="country_id"/>-->
+                                <field name="code"/>
+<!--                                <field name="country_id"/>-->
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

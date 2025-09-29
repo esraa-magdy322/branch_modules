@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <template id="stock_landed_cost_report">
+            <style>
+.table {
+    width: 80%;
+    margin: 0 auto;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+            </style>
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="page">
+                            <br/>
+                            <h2 style="color:#02091b;" class="text-center">Stock Landed Cost Report</h2>
+                            <br/>
+                            <h2>
+                                <strong>
+                                    <span style="color:#00008B;">
+                                        <t t-esc="o.name"/>
+                                    </span>
+                                </strong>
+                            </h2>
+                            <br/>
+                            <div class="row mt32 mb32">
+                                <div class="col-auto">
+                                    <span style="font-weight: bolder;color:black">Date:</span>
+                                    <p t-esc="o.date"/>
+                                </div>
+                                <div class="col-auto">
+                                    <span style="font-weight: bolder;color:black">Purchase Order:</span>
+                                    <p t-esc="o.purchase_order_id.name"/>
+                                </div>
+                                <div class="col-auto">
+                                    <span style="font-weight: bolder;color:black">Journal:</span>
+                                    <p t-esc="o.account_journal_id.name"/>
+                                </div>
+                                <br/>
+                            </div>
+
+                            <br/>
+                            <h4 style="color:#00008B;">Cost Lines</h4>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Description</th>
+                                    <th>Account</th>
+                                    <th>Split Method</th>
+                                    <th>Cost</th>
+                                </tr>
+                                <t t-foreach="o.cost_lines" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.product_id.name"/>
+                                        </td>
+                                         <td>
+                                            <t t-esc="line.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.account_id.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.split_method"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.price_unit"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <div t-if="o.valuation_adjustment_lines">
+                                <h4 style="color:#00008B;">Valuation Adjustment</h4>
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Cost Line</th>
+                                        <th>Product</th>
+                                        <th>Weight</th>
+                                        <th>Volume</th>
+                                        <th>Quantity</th>
+                                        <th>Original Value</th>
+                                        <th>New Value</th>
+                                        <th>Additional Landed Cost</th>
+                                    </tr>
+                                    <t t-foreach="o.valuation_adjustment_lines" t-as="val_line">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="val_line.cost_line_id.product_id.name"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="val_line.product_id.name"/>
+                                            </td> 
+                                            <td>
+                                                <t t-esc="val_line.weight"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="val_line.volume"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="val_line.quantity"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="val_line.former_cost"/>
+                                            </td> 
+                                            <td>
+                                                <t t-esc="val_line.final_cost"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="val_line.additional_landed_cost"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_family,hr_employee.family,model_employee_family,,1,1,1,1
+access_allow_ded,hr.allow.ded,model_allow_ded,,1,1,1,1
+access_allow_ded_wiz,hr.allow.ded.wiz,model_allow_ded_wiz,,1,1,1,1
+access_company_medical,hr.company.medical,model_company_medical,,1,1,1,1
+access_company_medical_grades,hr.company.medical.grades,model_company_medical_grades,,1,1,1,1
+access_hr_policy,hr.policy,model_hr_policy,,1,1,1,1
+access_allowded_reason,allowded.reason,model_allowded_reason,,1,1,1,1
+access_end_of_service,access.end.of.service,model_end_of_service,,1,1,1,1

@@ -1,0 +1,126 @@
+<odoo>
+    <record id="fomco_hr_employee_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.view.search</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="employee_no"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="employee_form_inherit" model="ir.ui.view">
+        <field name="name">employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_title']" position="before">
+                <field name="arabic_name" placeholder="Employee's Name In Arabic" required="False"/>
+                <br/>
+            </xpath>
+            <xpath expr="//field[@name='job_title']" position="after">
+                <field name="employee_no" placeholder="Employee Number"/>
+            </xpath>
+            <xpath expr="//field[@name='passport_id']" position="after">
+                <field name="passport_start_date"/>
+                <field name="passport_end_date"/>
+                <field name="passport_attachment"/>
+                <field name="passport_source"/>
+            </xpath>
+            <xpath expr="//field[@name='identification_id']" position="after">
+                <field name="identification_no_date_start"/>
+                <field name="identification_no_date_end"/>
+                <field name="identification_no_attachment"/>
+            </xpath>
+            <xpath expr="//field[@name='visa_expire']" position="after">
+                <field name="accommodation_no"/>
+                <field name="accommodation_start_date"/>
+                <field name="accommodation_end_date"/>
+                <field name="accommodation_job"/>
+            </xpath>
+            <xpath expr="//field[@name='bank_account_id']" position="after">
+                <field name="bank_name_id" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+                <field name="bank_iban"/>
+                <field name="warranty"/>
+                <field name="emp_insurance_type"/>
+            </xpath>
+            <xpath expr="//field[@name='birthday']" position="after">
+                <field name="age"/>
+            </xpath>
+            <xpath expr="//field[@name='work_location_id']" position="after">
+                <field name="work_owner"/>
+                <field name="work_owner_no"/>
+            </xpath>
+            <xpath expr="//field[@name='private_email']" position="after">
+                <field name="employee_type_x"/>
+            </xpath>
+            <xpath expr="//page[@name='personal_information']/group" position="after">
+                <group name="family_ids" colspan="4" string="Family Details">
+                    <field name="family_ids">
+                        <list editable="bottom">
+                            <field name="name" required="1"/>
+                            <field name="gender" required="1"/>
+                            <field name="birthday"/>
+                            <field name="age"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="medical_insurance" string="Medical Insurance">
+                    <group>
+                        <field name="medical_company_id" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+                        <field name="medical_company_grade_id" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}" invisible = "[('medical_company_id','=',False)]"/>
+                        <field name="fees" invisible="1" force_save="1"/>
+                        <field name="medical_insurance_no"/>
+                        <field name="medical_insurance_start_date"/>
+                        <field name="medical_insurance_end_date"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="religion_id"/>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_title']" position="replace">
+                <field name="job_id"/>
+            </xpath>
+            <xpath expr="//notebook/page[last()]" position="after">
+                <page name="allowances" string="Allowances">
+                    <group>
+                        <group>
+                            <field name="eos_id" invisible="1"/>
+                            <field name="is_five_years" invisible="1"/>
+                            <field name="joining_date"/>
+                            <field name="end_of_service"/>
+                            <field name="time_off_period" invisible = "[('is_five_years','=', True)]"/>
+                            <field name="time_off"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_form_view_inherit" model="ir.ui.view">
+        <field name="name">res_partner_form_view_inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_view_form_private"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile']" position="after">
+                <field name="building_number" required="1"/>
+                <field name="postal_code" required="1"/>
+                <field name="additional_code" required="1"/>
+                <field name="unified_number" required="1"/>
+            </xpath>
+        </field>
+    </record>
+    <menuitem id="menu_action_res_bank_form_for_hr" action="base.action_res_bank_form" parent="hr.menu_human_resources_configuration" sequence="100"/>
+
+</odoo>

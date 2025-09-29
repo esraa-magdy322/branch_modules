@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_transportation_request,name.transportation.request,model_transportation_request,,1,1,1,0
+access_state_rule,name.state.rule,model_state_rule,,1,1,1,0
+access_state_matrix,name.state.matrix,model_state_matrix,,1,1,1,0

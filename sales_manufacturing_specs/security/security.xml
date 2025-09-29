@@ -1,0 +1,88 @@
+<odoo>
+<!--    <delete model="ir.rule" id="sale.sale_order_personal_rule"/>-->
+<!--    <delete model="ir.rule" id="sale.sale_order_see_all"/>-->
+    <record id="business_unit_category_id" model="ir.module.category">
+        <field name="name">Business Unit</field>
+        <field name="sequence" eval="1"/>
+    </record>
+    <record id="normal_business_unit_id" model="res.groups">
+        <field name="name">Normal</field>
+        <field name="category_id" ref="business_unit_category_id"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="sponge_business_unit_id" model="res.groups">
+        <field name="name">Sponge</field>
+        <field name="category_id" ref="business_unit_category_id"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="furniture_business_unit_id" model="res.groups">
+        <field name="name">Furniture</field>
+        <field name="category_id" ref="business_unit_category_id"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="picking_type_security_group" model="res.groups">
+        <field name="name">Picking Type Permissions</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory"/>
+    </record>
+
+    <record id="normal_business_unit_rule_id" model="ir.rule">
+        <field name="name">Normal business unit rule</field>
+        <field ref="model_sale_order" name="model_id"/>
+        <field name="domain_force">[('order_type', '=','normal')]</field>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+        <!-- You can attach this rule to a specific group, Or make it Global -->
+        <field name="groups" eval="[(4, ref('normal_business_unit_id'))]"/>
+        <!--<field name="global" eval="1"/> -->
+    </record>
+    <record id="sponge_business_unit_rule_id" model="ir.rule">
+        <field name="name">Sponge business unit rule</field>
+        <field ref="model_sale_order" name="model_id"/>
+        <field name="domain_force">[('order_type', '=','sponge')]</field>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+        <!-- You can attach this rule to a specific group, Or make it Global -->
+        <field name="groups" eval="[(4, ref('sponge_business_unit_id'))]"/>
+        <!--<field name="global" eval="1"/> -->
+    </record>
+    <record id="furniture_business_unit_rule_id" model="ir.rule">
+        <field name="name">Furniture business unit rule</field>
+        <field ref="model_sale_order" name="model_id"/>
+        <field name="domain_force">[('order_type', '=','furniture')]</field>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+        <!-- You can attach this rule to a specific group, Or make it Global -->
+        <field name="groups" eval="[(4, ref('furniture_business_unit_id'))]"/>
+        <!--<field name="global" eval="1"/> -->
+    </record>
+<!--    <record id="stock_picking_type_record_rule" model="ir.rule">-->
+<!--        <field name="name">Stock Picking Type Permission</field>-->
+<!--        <field ref="stock.model_stock_picking_type" name="model_id"/>-->
+<!--        <field name="domain_force">[('users_ids','=',user.id)]</field>-->
+<!--        <field name="perm_write" eval="1"/>-->
+<!--        <field name="perm_create" eval="1"/>-->
+<!--        <field name="perm_read" eval="1"/>-->
+<!--        <field name="perm_unlink" eval="1"/>-->
+<!--        &lt;!&ndash; You can attach this rule to a specific group, Or make it Global &ndash;&gt;-->
+<!--        <field name="groups" eval="[(4, ref('picking_type_security_group'))]"/>-->
+<!--&lt;!&ndash;        <field name="global" eval="1"/>&ndash;&gt;-->
+<!--    </record>-->
+<!--    <record id="stock_picking_record_rule" model="ir.rule">-->
+<!--        <field name="name">Stock Picking Permission</field>-->
+<!--        <field ref="stock.model_stock_picking" name="model_id"/>-->
+<!--        <field name="domain_force">[('picking_type_id.users_ids','=',user.id)]</field>-->
+<!--        <field name="perm_write" eval="1"/>-->
+<!--        <field name="perm_create" eval="1"/>-->
+<!--        <field name="perm_read" eval="1"/>-->
+<!--        <field name="perm_unlink" eval="1"/>-->
+<!--        &lt;!&ndash; You can attach this rule to a specific group, Or make it Global &ndash;&gt;-->
+<!--        <field name="groups" eval="[(4, ref('picking_type_security_group'))]"/>-->
+<!--&lt;!&ndash;        <field name="global" eval="1"/>&ndash;&gt;-->
+<!--    </record>-->
+</odoo>

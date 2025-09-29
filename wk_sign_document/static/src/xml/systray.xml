@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="wk_sign_document.systray_icon" owl="1">
+        <div class="o_mail_systray_item dropdown">
+            <a class="o_sign_documents_systray dropdown-toggle" title="Signature Requests" href="#" role="button">
+                <i class="fa fa-pencil-square-o"/>
+                <span class="o_notification_counter badge badge-pill" t-if="counter > 0">
+                    <t t-esc="counter"/>
+                </span>
+            </a>
+            <div class="o_mail_systray_dropdown dropdown-menu dropdown-menu-right" role="menu">
+                <div class="dropdown-item-text text-center o_mail_preview_title">
+                    <span>Signature Requests</span>
+                </div>
+                <t t-if="signRequests.length">
+                    <t t-foreach="signRequests" t-as="request">
+                        <div class="o_sign_request_preview dropdown-item" t-att-data-request-id="request.id">
+                            <div class="o_preview_info">
+                                <div class="o_preview_title">
+                                    <span class="o_preview_name"><t t-esc="request.name"/></span>
+                                </div>
+                                <div class="o_preview_date">
+                                    <t t-esc="request.create_date"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+                <t t-if="!signRequests.length">
+                    <div class="dropdown-item-text text-center o_no_activity">
+                        <span>No signature requests to process</span>
+                    </div>
+                </t>
+                <div class="dropdown-item-text text-center o_mail_preview_footer">
+                    <a href="#" class="o_activity_view_all" title="View All Signature Requests">
+                        <span>View All</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

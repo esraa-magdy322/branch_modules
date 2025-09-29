@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="fomco_fleet_management_fleet_vehicle_inherit_view_form" model="ir.ui.view">
+            <field name="name">fomco.fleet.management.fleet.vehicle.view.form</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form//sheet//notebook" position="before">
+                    <group string="additional Info">
+                        <group>
+                            <field name="form_number"/>
+                            <field name="model_category_id"/>
+                        </group>
+                        <group>
+                            <field name="operation_card_expiry_date"/>
+                            <field name="form_expiry_date"/>
+                            <field name="inspection_expiry_date"/>
+                        </group>
+                    </group>
+
+                </xpath>
+            </field>
+        </record>
+
+        <record id="fomco_fleet_management_fleet_vehicle_inherit_view_search" model="ir.ui.view">
+            <field name="name">fomco.fleet.management.fleet.vehicle.view.search</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='available']" position="before">
+                    <filter name="form_number" string="Form Number" domain="[('form_number', '!=', False)]"/>
+                    <filter name="model_category_id" string="Model Category" domain="[('model_category_id', '!=', False)]"/>
+                    <filter name="operation_card_expiry_date" date="operation_card_expiry_date"/>
+                    <filter name="form_expiry_date" date="form_expiry_date"/>
+                    <filter name="inspection_expiry_date" date="inspection_expiry_date"/>
+                    <separator/>
+                </xpath>
+
+                <xpath expr="//search//group//filter[@name='groupby_status']" position="before">
+                    <filter name="form_number" domain="[]" context="{'group_by': 'form_number'}"/>
+                    <filter name="model_category_id" domain="[]" context="{'group_by': 'model_category_id'}"/>
+                    <filter name="operation_card_expiry_date" domain="[]" context="{'group_by': 'operation_card_expiry_date'}"/>
+                    <filter name="form_expiry_date" domain="[]" context="{'group_by': 'form_expiry_date'}"/>
+                    <filter name="inspection_expiry_date" domain="[]" context="{'group_by': 'inspection_expiry_date'}"/>
+                    <separator/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

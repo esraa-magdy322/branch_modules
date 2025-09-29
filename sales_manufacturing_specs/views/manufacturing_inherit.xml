@@ -1,0 +1,274 @@
+<odoo>
+    <record id="mrp_production_furniture_tree_view_update" model="ir.ui.view">
+        <field name="name">mrp_production_furniture_tree_view_update</field>
+        <field name="model">mrp.production</field>
+        <field name="arch" type="xml">
+            <list string="Manufacturing Orders"
+                  default_order="priority desc, date_start desc" multi_edit="1" sample="1"
+                  decoration-info="state == 'draft'">
+                <header>
+                    <button name="button_plan" type="object" string="Plan"/>
+                    <button name="do_unreserve" type="object" string="Unreserve"/>
+                </header>
+                <field name="priority" optional="show" widget="priority" nolabel="1"/>
+                <field name="message_needaction" invisible="1"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="date_start" string="Delivery Date" readonly="1" optional="show" widget="remaining_days"/>
+                <field name="date_deadline" widget="remaining_days"
+                       invisible ="state not in  'done,cancel'" optional="hide"/>
+                <field name="product_id" readonly="1" optional="show"/>
+                <field name="lot_producing_id" optional="hide"/>
+                <field name="bom_id" readonly="1" optional="hide"/>
+                <field name="activity_ids" string="Next Activity" widget="list_activity" optional="show" nolabel="1"/>
+                <field name="origin" optional="show"/>
+                <!--                <field name="minaged_id" readonly="1" force_save="1"/>-->
+                <field name="product_cloth" readonly="1" force_save="1"/>
+                <field name="product_color" readonly="1" force_save="1"/>
+                <!-- <field name="product_pin" readonly="1" force_save="1"/> -->
+                <field name="dimensions_furniture" readonly="1" force_save="1"/>
+                <field name="note" readonly="1" force_save="1"/>
+                <field name="units_qty" readonly="1" force_save="1"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="components_availability_state" invisible="1" options="{&quot;lazy&quot;: true}"/>
+                <field name="components_availability" options="{&quot;lazy&quot;: true}"
+                       invisible="state not in 'confirmed,progress'" optional="show"
+                       decoration-success="reservation_state == 'assigned' or components_availability_state == 'available'"
+                       decoration-warning="reservation_state != 'assigned' and components_availability_state in ('expected', 'available')"
+                       decoration-danger="reservation_state != 'assigned' and components_availability_state == 'late'"/>
+                <field name="reservation_state" optional="hide" decoration-danger="reservation_state == 'confirmed'"
+                       decoration-success="reservation_state == 'assigned'"/>
+                <field name="product_qty" sum="Total Qty" string="Quantity" readonly="1" optional="show"/>
+                <field name="product_uom_id" string="UoM" options="{'no_open':True,'no_create':True}"
+                       groups="uom.group_uom" optional="show"/>
+                <field name="duration_expected"
+                       invisible="duration_expected != '0'" groups="mrp.group_mrp_routings"
+                       widget="float_time" sum="Total expected duration" optional="show"/>
+                <field name="duration" invisible="duration != '0'"
+                       groups="mrp.group_mrp_routings" widget="float_time" sum="Total real duration" optional="show"/>
+                <field name="company_id" readonly="1" groups="base.group_multi_company" optional="show"/>
+                <field name="state" decoration-success="state in ('done', 'to_close')"
+                       decoration-warning="state == 'progress'" decoration-info="state in ('confirmed', 'draft')"
+                       optional="show" widget="badge"/>
+                <field name="commitment_date"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+                <field name="delay_alert_date" invisible="1"/>
+                <field nolabel="1" name="json_popover" widget="stock_rescheduling_popover"
+                       invisible="json_popover != 'False'"/>
+            </list>
+        </field>
+    </record>
+    <record id="mrp_production_sponge_tree_view_update" model="ir.ui.view">
+        <field name="name">mrp_production_sponge_tree_view_update</field>
+        <field name="model">mrp.production</field>
+        <field name="arch" type="xml">
+            <list string="Manufacturing Orders"
+                  default_order="priority desc, date_start desc" multi_edit="1" sample="1"
+                  decoration-info="state == 'draft'">
+                <header>
+                    <button name="button_plan" type="object" string="Plan"/>
+                    <button name="do_unreserve" type="object" string="Unreserve"/>
+                </header>
+                <field name="priority" optional="show" widget="priority" nolabel="1"/>
+                <field name="message_needaction" invisible="1"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="date_start" readonly="1" optional="show" widget="remaining_days"/>
+                <field name="commitment_date"/>
+                <field name="product_id" readonly="1" optional="show"/>
+                <field name="lot_producing_id" optional="hide"/>
+                <field name="bom_id" readonly="1" optional="hide"/>
+                <field name="activity_ids" string="Next Activity" widget="list_activity" optional="show" nolabel="1"/>
+                <field name="origin" optional="show"/>
+                <field name="partner_id"/>
+                <field name="cut_type" readonly="1" force_save="1"/>
+                <field name="catalogue_no" readonly="1" force_save="1"/>
+                <field name="length_sponge" readonly="1" force_save="1"/>
+                <field name="width_sponge" readonly="1" force_save="1"/>
+                <field name="height_sponge" readonly="1" force_save="1"/>
+                <field name="units_qty" readonly="1" force_save="1"/>
+                <field name="sponge_note" readonly="1" force_save="1"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="components_availability_state" invisible="1" options="{&quot;lazy&quot;: true}"/>
+                <field name="components_availability" options="{&quot;lazy&quot;: true}"
+                       invisible="state not in 'confirmed,progress'" optional="show"
+                       decoration-success="reservation_state == 'assigned' or components_availability_state == 'available'"
+                       decoration-warning="reservation_state != 'assigned' and components_availability_state in ('expected', 'available')"
+                       decoration-danger="reservation_state != 'assigned' and components_availability_state == 'late'"/>
+                <field name="reservation_state" optional="hide" decoration-danger="reservation_state == 'confirmed'"
+                       decoration-success="reservation_state == 'assigned'"/>
+                <field name="product_qty" sum="Total Qty" string="Quantity" readonly="1" optional="show"/>
+                <field name="product_uom_id" string="UoM" options="{'no_open':True,'no_create':True}"
+                       groups="uom.group_uom" optional="show"/>
+                <field name="duration_expected"
+                      invisible="duration_expected !=  '0'" groups="mrp.group_mrp_routings"
+                       widget="float_time" sum="Total expected duration" optional="show"/>
+                <field name="duration" invisible="duration != '0'"
+                       groups="mrp.group_mrp_routings" widget="float_time" sum="Total real duration" optional="show"/>
+                <field name="company_id" readonly="1" groups="base.group_multi_company" optional="show"/>
+                <field name="state" decoration-success="state in ('done', 'to_close')"
+                       decoration-warning="state == 'progress'" decoration-info="state in ('confirmed', 'draft')"
+                       optional="show" widget="badge"/>
+                <field name="commitment_date"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+                <field name="delay_alert_date" invisible="1"/>
+                <field nolabel="1" name="json_popover" widget="stock_rescheduling_popover"
+                       invisible="json_popover != 'False'"/>
+            </list>
+        </field>
+    </record>
+    <record id="mrp_production_tree_view_inherit_update" model="ir.ui.view">
+        <field name="name">mrp_production_tree_view_inherit_update</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- Using date_planned_start as Delivery Date -->
+            <xpath expr="//field[@name='date_start']" position="attributes">
+                <attribute name="string">Delivery Date</attribute>
+            </xpath>
+            <!-- Add Next Activity column after Product -->
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="activity_ids" string="Next Activity" widget="list_activity" optional="show" nolabel="1"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="order_type" optional="show"/>
+                <field name="origin" string="Sale Order" optional="show"/>
+                <field name="product_cloth" readonly="1" force_save="1"
+                       invisible="order_type != 'furniture'"/>
+                <field name="product_color" readonly="1" force_save="1"
+                       invisible="order_type != 'furniture'"/>
+                <!-- <field name="product_pin" readonly="1" force_save="1"
+                       invisible="order_type != furniture'  "/> -->
+                <field name="dimensions_furniture" readonly="1" force_save="1"
+                       invisible="order_type != 'furniture'"/>
+                <field name="note" readonly="1" force_save="1"
+                       invisible="order_type != 'furniture'  "/>
+<!--                <field name="units_qty" force_save="1" readonly="order_type != 'sponge'"-->
+<!--                       invisible="order_type != 'furniture'"/>-->
+
+                <field name="partner_id" invisible="order_type != 'sponge'"/>
+                <field name="cut_type" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'  "/>
+                <field name="length_sponge" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'  "/>
+                <field name="width_sponge" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'  "/>
+                <field name="height_sponge" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'  "/>
+                <field name="units_qty" force_save="1"  readonly="order_type != 'sponge'"
+                       invisible="order_type != 'furniture'"/>
+
+                <field name="sponge_note" readonly="1" force_save="1"
+                       invisible="order_type != 'sponge'  "/>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_production_form_view_inherit" model="ir.ui.view">
+        <field name="name">mrp_production_form_view_inherit</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="force_save">1</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="order_type"/>
+                <label for="commitment_date" string="Delivery Date"/>
+                <div name="commitment_date_div" class="o_row">
+                    <field name="commitment_date"/>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='components']" position="after">
+                <page string="Furniture Details" name="furniture"
+                      invisible="order_type != 'furniture'  ">
+                    <group>
+                        <field name="minaged_ids">
+                            <list editable="bottom">
+                                <field name="minaged_id"/>
+                                <field name="no_of_meters"/>
+                            </list>
+                        </field>
+                        <field name="product_cloth" readonly="1" force_save="1"/>
+                        <field name="product_color" readonly="1" force_save="1"/>
+                        <!-- <field name="product_pin" readonly="1" force_save="1"/> -->
+                        <field name="dimensions_furniture" readonly="1" force_save="1"/>
+                        <field name="note" readonly="1" force_save="1"/>
+                    </group>
+                </page>
+                <page string="Sponge Details" name="sponge"
+                      invisible="order_type != 'sponge'">
+                    <group>
+                        <field name="cut_type" readonly="1" force_save="1"/>
+                        <field name="catalogue_no" readonly="1" force_save="1"/>
+                        <!--                        <field name="dimensions_sponge" readonly="1" force_save="1"/>-->
+                        <field name="length_sponge" readonly="1" force_save="1"/>
+                        <field name="width_sponge" readonly="1" force_save="1"/>
+                        <field name="height_sponge" readonly="1" force_save="1"/>
+                        <field name="units_qty"/>
+                        <field name="sponge_note" readonly="1" force_save="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_mrp_production_filter_update" model="ir.ui.view">
+        <field name="name">view_mrp_production_filter_update</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='todo']" position="before">
+                <filter string="Start Today" name="started_today"
+                        domain="[('mrp_start_date', '=', context_today().strftime('%Y-%m-%d'))]"
+                        help="Manufacturing Orders which are in confirmed state."/>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp.mrp_production_action" model="ir.actions.act_window">
+        <field name="name">Manufacturing Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="view_id" eval="False"/>
+        <field name="search_view_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="context">{'search_default_started_today': True, 'default_company_id': allowed_company_ids[0]}
+        </field>
+        <field name="domain">[('picking_type_id.active', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No manufacturing order found. Let's create one.
+            </p>
+            <p>
+                Consume <a name="%(product.product_template_action)d" type='action' tabindex="-1">components</a> and
+                build finished products using
+                <a name="%(mrp.mrp_bom_form_action)d" type='action' tabindex="-1">bills of materials</a>
+            </p>
+        </field>
+    </record>
+    <record id="minaged_details_tree_view" model="ir.ui.view">
+        <field name="name">minaged_details_tree_view</field>
+        <field name="model">minaged.details</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" edit="0">
+                <field name="minaged_id"/>
+                <field name="no_of_meters"/>
+                <field name="mrp_id"/>
+                <field name="product_id"/>
+                <field name="date_start"/>
+                <field name="product_qty"/>
+                <field name="order_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="minaged_details_action" model="ir.actions.act_window">
+        <field name="name">Minaged Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">minaged.details</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="minaged_details_menuitem" name="Minaged Details" parent="mrp.menu_mrp_manufacturing"
+              action="minaged_details_action" sequence="100"/>
+</odoo>

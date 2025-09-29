@@ -1,0 +1,45 @@
+<odoo>
+    <record id="contract_form_view_inherit" model="ir.ui.view">
+        <field name="name">contract_form_view_inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="arabic_name"/>
+                <field name="employee_no"/>
+                <field name="religion_id"/>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="after">
+                <field name="working_days"/>
+                <field name="working_hours"/>
+            </xpath>
+            <xpath expr="//field[@name='hr_responsible_id']" position="after">
+                <field name="policy_id"/>
+            </xpath>
+            <xpath expr="//page[@name='information']" position="inside">
+<!--                <page string="تفاصيل المرتب" name="salary_details">-->
+                    <group>
+                        <group>
+                            <field name="home_allowance"/>
+                            <field name="transportation_allowance"/>
+                            <field name="live_allowance"/>
+                            <field name="is_gosi"/>
+                            <field name="total_wage" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="communication_allowance"/>
+                            <field name="expertise_allowance"/>
+                            <field name="insurance_discount"
+                                   invisible = "[('emp_insurance_type','!=','subscriber')]"/>
+                            <field name="experience_allowance"/>
+                            <field name="phone_allowance"/>
+                            <field name="food_allowance"/>
+                            <field name="other_allowance"/>
+                            <field name="emp_insurance_type" invisible="1"/>
+                        </group>
+                    </group>
+<!--                </page>-->
+            </xpath>
+        </field>
+    </record>
+</odoo>

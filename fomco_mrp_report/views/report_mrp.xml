@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="fomco_report_mrp" inherit_id="mrp.report_mrporder">
+            <xpath expr="//div[hasclass('row')]" position="after">
+                <div class="row mt32 mb32">
+                    <div class="col-3">
+                        <strong>Customer:</strong>
+                        <br/>
+                    </div>
+                    <div class="col-3">
+                        <span t-field="o.partner_id"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//div[hasclass('page')]" position="inside">
+                <t t-if="o.order_type == 'sponge'">
+                    <br/>
+                    <h4 style="font-family: 'Open Sans', sans-serif; font-weight: bold; color: #00008b;">Sponge Details</h4>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Cut Type</th>
+                                <th>Catalogue No</th>
+                                <th>Length CM</th>
+                                <th>Width CM</th>
+                                <th>Height CM</th>
+                                <th>Units Qty</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span t-field="o.cut_type"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.catalogue_no"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.length_sponge"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.width_sponge"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.height_sponge"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.units_qty"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.sponge_note"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <h4 style="font-family: 'Open Sans', sans-serif; font-weight: bold; color: #00008b;">Miscellaneous</h4>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Operation Type</th>
+                                <th>Components Location</th>
+                                <th>Finished Products Location</th>
+                                <th>Source</th>
+                                <th>Analytic Account</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span t-field="o.picking_type_id.name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.location_src_id.display_name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.location_dest_id.display_name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.origin"/>
+                                </td>
+<!--                                <td>-->
+<!--                                    <span t-field="o.analytic_account_id.name"/>-->
+<!--                                </td>-->
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-if="o.order_type == 'furniture'">
+                    <br/>
+                    <h4 style="font-family: 'Open Sans', sans-serif; font-weight: bold; color: #00008b;">Furniture Details</h4>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Cloth</th>
+                                <th>Legs</th>
+                                <!-- <th>Pins</th> -->
+                                <th>Dimensions</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span t-field="o.product_cloth"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.product_color"/>
+                                </td>
+                                <!-- <td>
+                                    <span t-field="o.product_pin"/>
+                                </td> -->
+                                <td>
+                                    <span t-field="o.dimensions_furniture"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.note"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <t t-if="len(o.minaged_ids) > 0">
+                        <h4 style="font-family: 'Open Sans', sans-serif; font-weight: bold; color: #00008b;">Minaged Details</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>El Minaged</th>
+                                    <th>Meter</th>
+                                </tr>
+                            </thead>
+                            <tbody t-foreach="o.minaged_ids" t-as="m">
+                                <tr>
+                                    <td>
+                                        <span t-field="m.minaged_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="m.no_of_meters"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                    </t>
+                    <h4 style="font-family: 'Open Sans', sans-serif; font-weight: bold; color: #00008b;">Miscellaneous</h4>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Operation Type</th>
+                                <th>Components Location</th>
+                                <th>Finished Products Location</th>
+                                <th>Source</th>
+                                <th>Analytic Account</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span t-field="o.picking_type_id.name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.location_src_id.display_name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.location_dest_id.display_name"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.origin"/>
+                                </td>
+<!--                                <td>-->
+<!--                                    <span t-field="o.analytic_account_id.name"/>-->
+<!--                                </td>-->
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

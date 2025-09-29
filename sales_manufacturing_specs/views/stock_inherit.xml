@@ -1,0 +1,356 @@
+<odoo>
+      <record id="view_update_old_detailed_operations_form" model="ir.ui.view">
+        <field name="name">view_update_old_detailed_operations_form</field>
+        <field name="model">update.old.picking</field>
+        <field name="arch" type="xml">
+            <form string="Update Detailed Operations">
+                <strong>Are you sure You Want to Update Detailed Operations ?</strong>
+                <footer>
+                    <button name="update_picking" string="Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="update_update_old_detailed_operations_server_action" model="ir.actions.act_window">
+        <field name="name">Update Detailed Operations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">update.old.picking</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="stock_form_view_inherit" model="ir.ui.view">
+        <field name="name">stock_form_view_inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add Set Quantities button in header near Validate button -->
+            <xpath expr="//button[@name='button_validate'][1]" position="before">
+                <button name="action_set_quantities_to_reservation" 
+                        string="Set Quantities" 
+                        type="object" 
+                        invisible="state in ('done', 'cancel')"
+                        groups="stock.group_stock_user"/>
+            </xpath>
+
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="account_dest_id" invisible="1"/>
+                <field name="is_have_internal_operation" invisible="1"/>
+                <field name="is_have_outgoing_operation" invisible="1"/>
+                <field name="order_type" readonly="1" force_save="1" invisible ="[('order_type', '=', False)]"/>
+                <field name="usage" readonly="1" force_save="1"/>
+                <field name="driver_id"   invisible ="[('is_have_outgoing_operation', '=', False),('is_have_internal_operation', '=', False)]"/>
+                <field name="sales_order_id"   invisible ="[('is_have_internal_operation', '=', False)]" options="{'no_create': True}" widget="many2many_tags"/>
+                <button name="get_products" string="Auto Fill" type="object" class="oe_highlight" invisible ="[('is_have_internal_operation','=',False)]"/>
+            </xpath>
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="is_no_units_qty"   invisible = "[('order_type', '!=', 'sponge')]"/>
+            </xpath>
+<!--            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='quantity']" position="after">-->
+<!--                <field name="total_product_cost" sum="Total"/>-->
+<!--            </xpath>-->
+
+<!--            <xpath expr="//page[@name='operations']/field[@name='move_ids_without_package']/list/field[@name='product_uom_qty']" position="before">-->
+<!--&lt;!&ndash;                <field name="cost_read_only" invisible="1" force_save="1"/>&ndash;&gt;-->
+<!--                <field name="price_unit" string="Cost" force_save="1"/>-->
+<!--                <field name="purchase_line_id" invisible="1"/>-->
+<!--            </xpath>-->
+
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="is_no_units_qty" invisible =" [('order_type', '!=', 'sponge')] "/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='quantity']" position="after">
+                <field name="total_product_cost" sum="Total"/>
+            </xpath>
+
+            <xpath expr="//page[@name='operations']/field[@name='move_ids_without_package']/list/field[@name='product_uom_qty']" position="before">
+                <field name="price_unit" string="Cost" force_save="1"/>
+                <field name="purchase_line_id" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+                <field name="product_cost"/>
+                <field name="order_type" invisible="1"/>
+                <field name="usage" invisible="1"/>
+                <field name="loss_account_id" column_invisible="context.get('usage') != 'inventory'" required="context.get('usage') == 'inventory'"/>
+<!--                <field name="account_analytic_id" column_invisible="context.get('usage') != 'inventory'" required="context.get('usage') == 'inventory'"/>-->
+<!--                <field name="analytic_tag_ids" widget="many2many_tags"  column_invisible  = " [('  usage','!=','inventory')]" required  = "[('usage','=','inventory')] "/>-->
+                <field name="product_cloth" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="product_color" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="dimensions_furniture" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="cut_type" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="length_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="width_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="height_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="units_qty" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="sponge_note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_detailed_operation_tree_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_move_line_detailed_operation_tree_inherit_view</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="total_product_cost" sum="Total"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="product_cost"/>
+                <field name="order_type" invisible="1"/>
+                <field name="product_cloth" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'"/>
+                <field name="product_color" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'"/>
+                <!-- <field name="product_pin" readonly="1" force_save="1" attrs="{'column_invisible': [('parent.order_type','!=','furniture')],'required':[('order_type','=','furniture')]}"/> -->
+                <field name="dimensions_furniture" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'"/>
+                <field name="note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'furniture'"/>
+                <field name="cut_type" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <!--                <field name="dimensions_sponge" readonly="1" force_save="1"-->
+                <!-- attrs="{'column_invisible':[('parent.order_type','!=','sponge')],'required':[('order_type','=','sponge')]}"/>-->
+                <field name="length_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="width_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="height_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="units_qty" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="sponge_note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+                <field name="picking_code" invisible="1" />
+            </xpath>
+
+            <xpath expr="//field[@name='location_id']" position="replace">
+                <field name="location_id" readonly="picking_code == 'internal'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='location_dest_id']" position="replace">
+                <field name="location_dest_id" readonly="picking_code == 'internal'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_view_stock_move_operations_inherit_view" model="ir.ui.view">
+        <field name="name">view_view_stock_move_operations_inherit_view</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_stock_move_operations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="order_type" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_view_stock_move_line_operation_tree_inherit_view" model="ir.ui.view">
+        <field name="name">view_view_stock_move_line_operation_tree_inherit_view</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='quantity']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="order_type" invisible="1"/>
+                <field name="product_cloth" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="product_color" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <!-- <field name="product_pin" attrs="{'column_invisible': [('parent.order_type','!=','furniture')],'required':[('order_type','=','furniture')]}"/> -->
+                <field name="dimensions_furniture" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="note" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="cut_type" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <!--                <field name="dimensions_sponge" readonly="1" force_save="1"-->
+                <!-- attrs="{'column_invisible':[('parent.order_type','!=','sponge')],'required':[('order_type','=','sponge')]}"/>-->
+                <field name="length_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="width_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="height_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="units_qty" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="sponge_note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="stock_picking_type_form_inherit" model="ir.ui.view">
+        <field name="name">stock_picking_type_form_inherit</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sequence_code']" position="after">
+                <field name="users_ids" widget="many2many_tags"/>
+                <!--                <field name="is_have_permission"/>-->
+            </xpath>
+        </field>
+    </record>
+    <record id="res_users_form_inherit" model="ir.ui.view">
+        <field name="name">res_users_form_inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences']" position="after">
+                <page string="Stock Locations">
+                    <group>
+                        <field name="location_ids" widget="many2many_tags"/>
+                        <field name="location_dest_ids" widget="many2many_tags"/>
+                    </group>
+                </page>
+
+                <page string="Requisition Permissions">
+                    <field name="sector_permission_ids">
+                        <list editable="bottom">
+                            <field name="sector_id" options="{'no_create': True}"/>
+                            <field name="is_1st_approver"/>
+                            <field name="is_2st_approver"/>
+                            <field name="is_3st_approver"/>
+                            <field name="is_4st_approver"/>
+                            <field name="is_5st_approver"/>
+                            <field name="is_6st_approver"/>
+                            <field name="is_7st_approver"/>
+                            <field name="is_8st_approver"/>
+                            <field name="is_9st_approver"/>
+                            <field name="is_10st_approver"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="stock_sector_menuitem_action" model="ir.actions.act_window">
+        <field name="name">Sectors</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.sector</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="stock_sector_menuitem_id" name="Sectors" parent="stock.menu_stock_config_settings" action="stock_sector_menuitem_action" sequence="1"/>
+    <record id="ir_cron_compute_price_from_bom_action" model="ir.cron">
+        <field name="name">Compute Price From BoM Action</field>
+        <field name="model_id" ref="model_product_template"/>
+        <field name="state">code</field>
+        <field name="code">model.button_bom_cost_cron()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+
+    </record>
+    <record id="ir_cron_compute_price_from_bom_action_variants" model="ir.cron">
+        <field name="name">Compute Price From BoM in Variants Action</field>
+        <field name="model_id" ref="model_product_product"/>
+        <field name="state">code</field>
+        <field name="code">model.button_bom_cost_cron()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="product_template_form_view_inherit" model="ir.ui.view">
+        <field name="name">product_template_form_view_inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="sector_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='supplier_taxes_id']" position="after">
+                <field name="is_have_cmp_pr_fr_bom_cron" groups="base.group_system"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_product_form_view_inherit" model="ir.ui.view">
+        <field name="name">product_product_form_view_inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="sector_id"/>
+            </xpath>
+            <xpath expr="//field[@name='supplier_taxes_id']" position="after">
+                <field name="is_have_cmp_pr_fr_bom_cron" groups="base.group_system"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_landed_cost_form_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_landed_cost_form_inherit_view</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vendor_bill_id']" position="after">
+                <field name="purchase_order_id" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_stock_landed_cost_search_inherit">
+        <field name="name">view_stock_landed_cost_search_inherit</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_ids']" position="after">
+                <field name="purchase_order_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_month']" position="after">
+                <filter string="Purchase Order" name="group_by_purchase_order_id" context="{'group_by': 'purchase_order_id'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_landed_cost_tree_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_landed_cost_tree_inherit_view</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="purchase_order_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="vpicktree_inherit_view" model="ir.ui.view">
+        <field name="name">vpicktree_inherit_view</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="sales_order_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_quant_tree_editable_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_quant_tree_editable_inherit_view</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='available_quantity']" position="before">
+                <field name="new_available" optional="show" />
+                <field name="on_way" optional="show" force_save="1"/>
+                <field name="not_available" optional="show" />
+                <field name="partial_available" optional="show" />
+                <field name="sales" optional="show" />
+            </xpath>
+            <xpath expr="//field[@name='available_quantity']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_stock_return_picking_form_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_return_picking_form_inherit_view</field>
+        <field name="model">stock.return.picking</field>
+        <field name="inherit_id" ref="stock.view_stock_return_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_id']" position="after">
+                <field name="order_type" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="order_type" invisible="1"/>
+                <field name="product_cloth" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="product_color" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <!-- <field name="product_pin" attrs="{'column_invisible': [('parent.order_type','!=','furniture')],'required':[('order_type','=','furniture')]}"/> -->
+                <field name="dimensions_furniture" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="note" column_invisible="context.get('order_type') != 'furniture'" required="context.get('order_type') == 'furniture'"/>
+                <field name="cut_type" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <!--                <field name="dimensions_sponge" readonly="1" force_save="1"-->
+                <!-- attrs="{'column_invisible':[('parent.order_type','!=','sponge')],'required':[('order_type','=','sponge')]}"/>-->
+                <field name="length_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="width_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="height_sponge" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="units_qty" column_invisible="context.get('order_type') != 'sponge'" required="context.get('order_type') == 'sponge'"/>
+                <field name="sponge_note" readonly="1" force_save="1" column_invisible="context.get('order_type') != 'sponge'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,56 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* purchase_enhancement
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-10-09 12:18+0000\n"
+"PO-Revision-Date: 2022-10-09 12:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: purchase_enhancement
+#: model:ir.model.fields.selection,name:purchase_enhancement.selection__account_move__purchase_order_type__import
+#: model:ir.model.fields.selection,name:purchase_enhancement.selection__purchase_order__order_type__import
+msgid "Import"
+msgstr "مشتريات خارجية"
+
+#. module: purchase_enhancement
+#: model:ir.model,name:purchase_enhancement.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: purchase_enhancement
+#: model:ir.model.fields.selection,name:purchase_enhancement.selection__account_move__purchase_order_type__local
+#: model:ir.model.fields.selection,name:purchase_enhancement.selection__purchase_order__order_type__local
+msgid "Local"
+msgstr "مشتريات محلية"
+
+#. module: purchase_enhancement
+#: model:ir.model.fields,field_description:purchase_enhancement.field_purchase_order__order_type
+msgid "Order Type"
+msgstr "نوع المشتريات"
+
+#. module: purchase_enhancement
+#: code:addons/purchase_enhancement/models/purchase_order.py:0
+#, python-format
+msgid "Please define an accounting purchase journal for the company %s (%s)."
+msgstr ""
+
+#. module: purchase_enhancement
+#: model:ir.model,name:purchase_enhancement.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: purchase_enhancement
+#: model:ir.model.fields,field_description:purchase_enhancement.field_account_bank_statement_line__purchase_order_type
+#: model:ir.model.fields,field_description:purchase_enhancement.field_account_move__purchase_order_type
+#: model:ir.model.fields,field_description:purchase_enhancement.field_account_payment__purchase_order_type
+msgid "Purchase Order Type"
+msgstr "نوع المشتريات"

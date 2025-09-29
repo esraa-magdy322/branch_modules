@@ -1,0 +1,193 @@
+<odoo>
+    <record id="seq_sponge_sale_order_internal" model="ir.sequence">
+        <field name="name">Sponge Internal Sale Order</field>
+        <field name="code">s.sale.internal</field>
+        <field name="prefix">SP-INT</field>
+        <field name="padding">5</field>
+        <field name="sale_order_type">internal</field>
+                <field name="company_id" eval="2"/>
+<!--        <field name="company_id" ref="base.main_company"/>-->
+
+    </record>
+
+    <record id="seq_fur_sale_order_internal" model="ir.sequence">
+        <field name="name">Furniture Internal Sale Order</field>
+        <field name="code">f.sale.internal</field>
+        <field name="prefix">F-INT</field>
+        <field name="padding">5</field>
+        <field name="sale_order_type">internal</field>
+                <field name="company_id" eval="2"/>
+<!--        <field name="company_id" ref="base.main_company"/>-->
+
+    </record>
+
+    <record id="res_company_form_view_inherit" model="ir.ui.view">
+        <field name="name">res_company_form_view_inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="order_type"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_quotation_tree_with_onboarding_inherit_update" model="ir.ui.view">
+        <field name="name">view_quotation_tree_with_onboarding_inherit_update</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_status']" position="after">
+                <field name="mrp_status" decoration-success="mrp_status == 'done'"
+                       decoration-info="mrp_status == 'partial'" decoration-warning="mrp_status == 'none'"
+                       widget="badge" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="sales_order_form_inherit_view" model="ir.ui.view">
+        <field name="name">sales_order_form_inherit_view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='warehouse_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_shipping']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="order_type" readonly="state != 'draft'"/>
+                <field name="customer_mobile" invisible="1"/>
+                <field name="check_delivery_status" invisible="1"/>
+                <field name="delivery_status" invisible="1"/>
+                <field name="warehouse_id"/>
+                <field name="user_id" domain="['|',('share', '=', False),('share', '=', True)]"
+                       widget="many2one_avatar_user"/>
+                <field name="driver_id" widget="many2one_avatar_user"/>
+                <label for="commitment_date" string="Delivery Date"/>
+                <div name="commitment_date_div" class="o_row">
+                    <field name="commitment_date"/>
+                    <span name="expected_date_span" class="text-muted">Expected:
+                        <field name="expected_date" widget="date"/>
+                    </span>
+                </div>
+                <field name="is_editable" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_view_invoice']" position="after">
+                <button name="create_requisition" type="object" class="oe_stat_button" icon="fa-book">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Create</span>
+                        <span class="o_stat_text">Requisition</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="class">custom_column</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="attributes">
+                <attribute name="style">width: 200px !important;</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="before">
+                <field name="order_type" invisible="1"/>
+                <field name="is_manufacture" invisible="1"/>
+                <!--                        <field name="is_editable" invisible="1"/>-->
+                <field name="product_cloth" style="width: 200px !important;"
+                       column_invisible="parent.order_type != 'furniture'"
+                       required="order_type == 'furniture' and is_manufacture == 1"
+                       readonly="is_manufacture == 0"/>
+
+                <field name="product_color" style="width: 200px !important;"
+                       column_invisible="parent.order_type != 'furniture'"
+                       required="order_type == 'furniture' and is_manufacture == 1"
+                       readonly="is_manufacture == 0"/>
+                <!-- <field name="product_pin" style="width: 200px !important;"
+                         column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture' and is_manufacture == 1" readonly="is_manufacture == 0"/> -->
+                <field name="dimensions_furniture" style="width: 200px !important;"
+                       column_invisible="parent.order_type != 'furniture'"
+                       required="order_type == 'furniture' and is_manufacture == 1"
+                       readonly="is_manufacture == 0"/>
+                <field name="note" style="width: 200px !important;"
+                       column_invisible="parent.order_type != 'furniture'"/>
+                <button name="update_mrp" string="Submit Update" type="object" class="oe_highlight"
+                        column_invisible="parent.is_editable != 1"/>
+
+                <field name="cut_type" style="width: 200px !important;"
+                       column_invisible="parent.order_type != 'sponge'"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="catalogue_no" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <!--                        <field name="dimensions_sponge"-->
+                <!--                                 column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>-->
+                <field name="length_sponge" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="width_sponge" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="height_sponge" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="units_qty" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="delivered_units_qty" style="width: 200px !important;" readonly="1" force_save="1"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="invoiced_units_qty" style="width: 200px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+                <field name="sponge_note" style="width: 1000px !important;"
+                       column_invisible="parent.order_type not in ['sponge', 'internal']"
+                       required="order_type in ['sponge', 'internal']"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                <field name="total_volume" readonly="1" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_kpis_tree_inherit_specs" model="ir.ui.view">
+        <field name="name">purchase.order.inherit.purchase.order.tree.inherit.specs</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_status']" position="after">
+                <field name="check_delivery_status" invisible="1"/>
+                <field name="delivery_status" decoration-success="delivery_status == 'done'"
+                       decoration-info="delivery_status == 'partial'" decoration-warning="delivery_status == 'none'"
+                       widget="badge" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_view_sales_order_filter_search_inherit">
+        <field name="name">view_view_sales_order_filter_search_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_mobile"/>
+                <field name="delivery_status" invisible="1"/>
+                <separator/>
+                <filter name="delivery_status" string="Delivery Closed" domain="[('delivery_status','=','done')]"/>
+                <filter name="delivery_status" string="Delivery Partial"
+                        domain="[('delivery_status', '=', 'partial')]"/>
+                <filter name="delivery_status" string="Delivery None" domain="[('delivery_status', '=', 'none')]"/>
+                <filter string="Delivery Status" name="delivery_status" context="{'group_by': 'delivery_status'}"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.cron" id="update_so_customer_mobile_cron">
+        <field name="name">Update SO Customer Mobile</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="state">code</field>
+        <field name="code">model.update_customer_mobile()</field>
+    </record>
+</odoo>

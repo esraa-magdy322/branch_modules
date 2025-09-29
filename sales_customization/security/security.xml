@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+       <record id="sale_update_delivery_date_group" model="res.groups">
+           <field name="name">Sale Update Delivery Date</field>
+           <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+       </record>
+
+        <record id="sale_update_salesperson_group" model="res.groups">
+           <field name="name">Sale Update Salesperson</field>
+           <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+       </record>
+
+        <record id="sale_update_warehouse_group" model="res.groups">
+           <field name="name">Sale Update warehouse</field>
+           <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+       </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_attendance_tree_inherit_ref" model="ir.ui.view">
+        <field name="name">view_attendance_tree_inherit_ref</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="standard_time" widget="float_time" optional="show" readonly="1"/>
+                <field name="late_allowed_time" widget="float_time" optional="hide" readonly="1"/>
+                <field name="early_allowed_time" widget="float_time" optional="hide" readonly="1"/>
+                <field name="expected_check_in" widget="float_time" optional="show" readonly="1"/>
+                <field name="expected_check_out" readonly="1"/>
+                <field name="ot" widget="float_time" optional="show" readonly="1"/>
+                <field name="late" widget="float_time" optional="show" readonly="1"/>
+                <field name="early_leave" widget="float_time" optional="show" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

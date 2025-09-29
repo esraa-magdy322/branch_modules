@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fomco_delivery_slip_stock_picking_inherit_view_form" model="ir.ui.view">
+        <field name="name">fomco.delivery.slip.stock.picking.inherit.view.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form//header" position="inside">
+                <button name="print_delivery_slip_report" string="Print Delivery Slip" type="object"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

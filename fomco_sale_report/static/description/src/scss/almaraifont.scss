@@ -1,0 +1,59 @@
+// ------------------------------------------------------------------
+// Almarai Font Configuration for Odoo 18
+// ------------------------------------------------------------------
+
+// Define font path with proper spacing
+$almarai-font-path: '../fonts/Almarai';
+
+// Modern mixin for Almarai font with improved formatting and browser compatibility
+@mixin almarai-font($type, $weight, $style) {
+    @font-face {
+        font-family: 'Almarai';
+        src: url('#{$almarai-font-path}/Almarai-#{$type}.woff2') format('woff2'),
+             url('#{$almarai-font-path}/Almarai-#{$type}.woff') format('woff'),
+             url('#{$almarai-font-path}/Almarai-#{$type}.ttf') format('truetype');
+        font-weight: $weight;
+        font-style: $style;
+        font-display: swap;
+    }
+    
+    // Alias for specific font weights - useful for explicit font calling
+    @font-face {
+        font-family: 'almarai-#{$type}';
+        src: url('#{$almarai-font-path}/Almarai-#{$type}.woff2') format('woff2'),
+             url('#{$almarai-font-path}/Almarai-#{$type}.woff') format('woff'),
+             url('#{$almarai-font-path}/Almarai-#{$type}.ttf') format('truetype');
+        font-weight: $weight;
+        font-style: $style;
+        font-display: swap;
+    }
+}
+
+// Helper mixin to generate font pairs (normal and italic variants)
+@mixin almarai-font-pair($type, $weight) {
+    @include almarai-font('#{$type}', $weight, normal);
+    @include almarai-font('#{$type}Italic', $weight, italic);
+}
+
+// Generate the font family with all weight variants
+@include almarai-font-pair('Light', 300);
+@include almarai-font-pair('Regular', 400);
+@include almarai-font-pair('Bold', 700);
+@include almarai-font-pair('Extrabold', 800);
+
+// Odoo 18 font integration
+// These variables can be used in the report styles
+$o-font-family-sans-serif: 'Almarai', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$o-font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+// Font weights for RTL Arabic text - Odoo 18 compatible
+$o-font-weight-normal: 400;
+$o-font-weight-bold: 700;
+$o-font-weight-extrabold: 800;
+
+// Utility classes for Arabic text in reports
+.o-text-arabic {
+    font-family: $o-font-family-sans-serif;
+    direction: rtl;
+    text-align: right;
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="sales_order_form_inherit_view" model="ir.ui.view">
+            <field name="name">sales.order.form.inherit.view</field>
+            <field name="model">sale.order</field>
+            <field name="priority">9999</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='commitment_date']" position="before">
+                    <field name="readonly_salesperson" invisible="1"/>
+                    <field name="readonly_delivery_date" invisible="1"/>
+                    <field name="readonly_warehouse" invisible="1"/>
+                </xpath>
+               <xpath expr="//field[@name='commitment_date']" position="attributes">
+                    <attribute name="readonly">state != 'draft' or readonly_delivery_date</attribute>
+                </xpath>
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="readonly">state != 'draft' or readonly_salesperson</attribute>
+                </xpath>
+                <xpath expr="//field[@name='warehouse_id']" position="attributes">
+                    <attribute name="readonly">state != 'draft' or readonly_warehouse</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

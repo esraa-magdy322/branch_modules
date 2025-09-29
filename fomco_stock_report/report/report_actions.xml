@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Delivery Report Action -->
+    <record id="fomco_report_delivery_action" model="ir.actions.report">
+        <field name="name">Fomco Delivery Slip</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fomco_stock_report.fomco_report_delivery</field>
+        <field name="report_file">fomco_stock_report.fomco_report_delivery</field>
+        <field name="print_report_name">'Delivery Slip - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Serial Delivery Report Action -->
+    <record id="fomco_report_delivery3_action" model="ir.actions.report">
+        <field name="name">Fomco Serial Delivery Slip</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fomco_stock_report.fomco_report_delivery3</field>
+        <field name="report_file">fomco_stock_report.fomco_report_delivery3</field>
+        <field name="print_report_name">'Serial Delivery Slip - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Stock Report Action -->
+    <record id="fomco_report_stock_action" model="ir.actions.report">
+        <field name="name">Fomco Stock Report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fomco_stock_report.fomco_report_stock</field>
+        <field name="report_file">fomco_stock_report.fomco_report_stock</field>
+        <field name="print_report_name">'Stock Report - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+</odoo>

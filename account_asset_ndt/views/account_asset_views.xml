@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Deferred Revenue Tree View -->
+    <record id="view_account_asset_revenue_tree" model="ir.ui.view">
+        <field name="name">account.asset.revenue.tree</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-muted="state == 'close'" decoration-bf="state == 'open'">
+                <field name="name"/>
+                <field name="acquisition_date"/>
+                <field name="original_value"/>
+                <field name="book_value"/>
+                <field name="state"/>
+                <field name="asset_type" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Deferred Revenue Form View -->
+    <record id="view_account_asset_revenue_form" model="ir.ui.view">
+        <field name="name">account.asset.revenue.form</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <form string="Deferred Revenue">
+                <header>
+                    <button name="validate" string="Confirm" type="object" class="oe_highlight" 
+                            invisible="state != 'draft'"/>
+                    <button name="compute_depreciation_board" string="Compute Depreciation" type="object" 
+                            invisible="state not in ('draft', 'open')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="open_entries" type="object" icon="fa-bars">
+                            <field string="Posted Entries" name="depreciation_entries_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="asset_type" invisible="1"/>
+                            <field name="acquisition_date"/>
+                            <field name="original_value"/>
+                        </group>
+                        <group>
+                            <field name="method"/>
+                            <field name="method_number"/>
+                            <field name="method_period"/>
+                            <field name="book_value"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Deferred Expense Tree View -->
+    <record id="view_account_asset_expense_tree" model="ir.ui.view">
+        <field name="name">account.asset.expense.tree</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-muted="state == 'close'" decoration-bf="state == 'open'">
+                <field name="name"/>
+                <field name="acquisition_date"/>
+                <field name="original_value"/>
+                <field name="book_value"/>
+                <field name="state"/>
+                <field name="asset_type" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Deferred Expense Form View -->
+    <record id="view_account_asset_expense_form" model="ir.ui.view">
+        <field name="name">account.asset.expense.form</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <form string="Deferred Expense">
+                <header>
+                    <button name="validate" string="Confirm" type="object" class="oe_highlight" 
+                            invisible="state != 'draft'"/>
+                    <button name="compute_depreciation_board" string="Compute Depreciation" type="object" 
+                            invisible="state not in ('draft', 'open')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="open_entries" type="object" icon="fa-bars">
+                            <field string="Posted Entries" name="depreciation_entries_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="asset_type" invisible="1"/>
+                            <field name="acquisition_date"/>
+                            <field name="original_value"/>
+                        </group>
+                        <group>
+                            <field name="method"/>
+                            <field name="method_number"/>
+                            <field name="method_period"/>
+                            <field name="book_value"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_account_asset_revenue" model="ir.actions.act_window">
+        <field name="name">Deferred Revenues</field>
+        <field name="res_model">account.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('asset_type', '=', 'sale')]</field>
+        <field name="context">{'asset_type': 'sale'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                      (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_asset_revenue_tree')}),
+                                      (0, 0, {'view_mode': 'form', 'view_id': ref('view_account_asset_revenue_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a deferred revenue
+            </p>
+            <p>
+                Deferred revenues are used to recognize revenue over time.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_account_asset_expense" model="ir.actions.act_window">
+        <field name="name">Deferred Expenses</field>
+        <field name="res_model">account.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('asset_type', '=', 'expense')]</field>
+        <field name="context">{'asset_type': 'expense'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                      (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_asset_expense_tree')}),
+                                      (0, 0, {'view_mode': 'form', 'view_id': ref('view_account_asset_expense_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a deferred expense
+            </p>
+            <p>
+                Deferred expenses are used to recognize expenses over time.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_action_account_asset_revenue"
+              name="Deferred Revenues"
+              parent="account.menu_finance_entries"
+              action="action_account_asset_revenue"
+              sequence="10"/>
+
+    <menuitem id="menu_action_account_asset_expense"
+              name="Deferred Expenses"
+              parent="account.menu_finance_entries"
+              action="action_account_asset_expense"
+              sequence="11"/>
+
+</odoo>

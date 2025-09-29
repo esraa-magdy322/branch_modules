@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : https://store.webkul.com/license.html/ -->
+
+
+<odoo>
+    <data>
+      <record id="send_manual_message_form_view" model="ir.ui.view">
+          <field name="name">Send manual WhatsApp message Wizard</field>
+          <field name="model">manual.message.wizard</field>
+          <field name="type">form</field>
+          <field name="arch" type="xml">
+              <form>
+                <sheet>
+                    <group>
+                        <field name="template_id" options="{'no_create': True}" domain="[('model_id', '=', context.get('active_model')),('is_whatsapp_template','=',True)]"/>
+                    </group>
+                </sheet>
+                  <footer>
+                      <button name="send_message" type="object" string="Send Message"  class="btn-primary"/>
+                      <button string="Cancel" class="" special="cancel" />
+                  </footer>
+              </form>
+          </field>
+      </record>
+</data>
+</odoo>

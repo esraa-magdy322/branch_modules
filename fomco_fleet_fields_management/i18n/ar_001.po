@@ -1,0 +1,51 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fomco_fleet_fields_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-28 10:51+0000\n"
+"PO-Revision-Date: 2025-04-28 10:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model.fields,field_description:fomco_fleet_fields_management.field_fleet_vehicle__form_expiry_date
+msgid "Form Expiry Date"
+msgstr "تاريخ انتهاء الاستمارة"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model.fields,field_description:fomco_fleet_fields_management.field_fleet_vehicle__form_number
+msgid "Form Number"
+msgstr "رقم الاستمارة"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model.fields,field_description:fomco_fleet_fields_management.field_fleet_vehicle__inspection_expiry_date
+msgid "Inspection Expiry Date"
+msgstr "تاريخ انتهاء الفحص"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model.fields,field_description:fomco_fleet_fields_management.field_fleet_vehicle__model_category_id
+msgid "Model Category"
+msgstr "فئة الموديل"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model.fields,field_description:fomco_fleet_fields_management.field_fleet_vehicle__operation_card_expiry_date
+msgid "Operation Card Expiry Date"
+msgstr "تاريخ انتهاء كرت التشغيل"
+
+#. module: fomco_fleet_fields_management
+#: model:ir.model,name:fomco_fleet_fields_management.model_fleet_vehicle
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. module: fomco_fleet_fields_management
+#: model_terms:ir.ui.view,arch_db:fomco_fleet_fields_management.fomco_fleet_management_fleet_vehicle_inherit_view_form
+msgid "additional Info"
+msgstr "معلومات إضافية"

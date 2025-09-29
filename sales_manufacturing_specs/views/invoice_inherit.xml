@@ -1,0 +1,174 @@
+<odoo>
+    <record id="ir_cron_compute_source_of_entry_id" model="ir.cron">
+        <field name="name">Compute Assets Source Of Entry</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.compute_source_of_entry_id()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+
+    </record>
+
+    <record id="account_move_line_tree_view_inherit" model="ir.ui.view">
+        <field name="name">account_move_line_tree_view_inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="sale_line_ids" optional="hide"/>
+                <field name="origin" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_move_line_form_view_inherit" model="ir.ui.view">
+        <field name="name">account_move_line_form_view_inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="sale_line_ids" optional="hide" widget="many2many_tags"/>
+                <field name="origin" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_move_view_form_view_inherit" model="ir.ui.view">
+        <field name="name">account_move_view_form_view_inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="invisible">move_type not in ('in_invoice', 'in_receipt', 'in_refund')</attribute>
+                <attribute name="required">move_type in ('in_invoice', 'in_receipt', 'in_refund')</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='ref']" position="after">
+<!--                <field name="analytic_distribution_ids" invisible="1"/>-->
+<!--                <field name="check_tag" invisible="1"/>-->
+                <field name="is_po" invisible="1"/>
+                <field name="po_id" invisible="is_po == False"/>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <field name="order_type" readonly="1" force_save="1"
+                       invisible="order_type == False"/>
+                <field name="total_volume" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='journal_div']" position="after">
+                <!--                <label for="invoice_user_id" string="Salesperson"/>-->
+                <field name="invoice_user_id" domain="[('share', '=', False)]" widget="many2one_avatar_user"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='account_id']" position="after">
+                <field name="origin" optional="hide"/>
+                <field name="sale_line_ids" optional="hide"/>
+            </xpath>
+            <!--            <xpath expr="//field[@name='line_ids']/from/field[@name='partner_id']" position="after">-->
+            <!--                <field name="origin" optional="hide"/>-->
+            <!--                <field name="sale_line_ids" optional="hide"/>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='invoice_line_ids']/form/field[@name='partner_id']" position="after">-->
+            <!--                <field name="sale_line_ids" optional="hide"/>-->
+            <!--                <field name="origin" optional="hide"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='product_id']" position="after">
+                <field name="sale_line_ids" optional="hide"/>
+                <field name="origin" optional="hide"/>
+                <field name="order_type" invisible="1"/>
+                <field name="product_cloth" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture'"/>
+                <field name="product_color" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture'"/>
+                <!-- <field name="product_pin" readonly="1" force_save="1" column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture'"/> -->
+                <field name="dimensions_furniture" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture'"/>
+                <field name="note" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'furniture'" required="order_type == 'furniture'"/>
+                <field name="cut_type" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <field name="catalogue_no" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <!--                <field name="dimensions_sponge" readonly="1" force_save="1"-->
+                <!-- column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>-->
+                <field name="length_sponge" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <field name="width_sponge" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <field name="height_sponge" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <field name="units_qty" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+                <field name="sponge_note" readonly="1" force_save="1"
+                       column_invisible="parent.order_type != 'sponge'" required="order_type == 'sponge'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_payment_form_view_inherit" model="ir.ui.view">
+        <field name="name">account_payment_form_view_inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field name="purchase_id" invisible="payment_type != 'outbound'"
+                       options="{'no_create': True}"/>
+                <label for="tax_total" invisible="[('purchase_id', '=', False)]"/>
+                <div name="tax_total_div" class="o_row" invisible="[('purchase_id', '=', False)]">
+                    <field name="tax_total" readonly="1"/>
+                    <field name="currency_id" options="{'no_create': True, 'no_open': True}" required="1"
+                           readonly="state != 'draft'" groups="base.group_multi_currency"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_supplier_payment_tree_inherit_view" model="ir.ui.view">
+        <field name="name">view_account_supplier_payment_tree_inherit_view</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_supplier_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="tax_total"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_stock_move_operations_inherit_view" model="ir.ui.view">
+        <field name="name">view_stock_move_operations_inherit_view</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_stock_move_operations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='show_quant']" position="after">
+                <field name="units_qty" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_asset_expense_form_inherit_form_view" model="ir.ui.view">
+        <field name="name">view_account_asset_expense_form_inherit_form_view</field>
+        <field name="model">account.asset</field>
+        <!--        <field name="inherit_id" ref="account_asset.view_account_asset_expense_form"/>-->
+        <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='analytic_tag_ids']" position="after">-->
+            <xpath expr="//field[@name='original_move_line_ids']" position="after">
+                <field name="source_of_entry_id" readonly="1" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <record id="account_move_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">account.move</field>-->
+    <!--        <field name="model">account.move</field>-->
+    <!--        <field name="inherit_id" ref="account.view_account_invoice_filter"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//field[@name='journal_id']" position="after">-->
+    <!--                <field name="analytic_tags_line" string="Analytic Tag"/>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+
+</odoo>

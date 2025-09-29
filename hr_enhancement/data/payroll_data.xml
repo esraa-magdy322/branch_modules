@@ -1,0 +1,304 @@
+<odoo>
+    <record id="structure_sa" model="hr.payroll.structure">
+        <field name="name">SA Structure</field>
+        <field name="type_id" ref="hr_contract.structure_type_employee"/>
+        <field name="schedule_pay">monthly</field>
+        <field name="country_id" eval="False"/>
+        <!--            <field name="journal_id" eval="False"/>-->
+    </record>
+    <record id="immediately_structure_sa" model="hr.payroll.structure">
+        <field name="name">immediately Reward SA Structure</field>
+        <field name="type_id" ref="hr_contract.structure_type_employee"/>
+        <field name="schedule_pay">monthly</field>
+        <field name="country_id" eval="False"/>
+        <!--            <field name="journal_id" eval="False"/>-->
+    </record>
+    <record id="immediately_hr_salary_rule_home_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_immediately_allowance(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_immediately_allowance(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">IM-REW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Immediately Reward</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="immediately_structure_sa"/>
+    </record>
+    <record id="immediately_hr_salary_rule_deduction" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_immediately_deduction(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_immediately_deduction(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">IM-DED</field>
+        <field name="category_id" ref="hr_payroll.DED"/>
+        <field name="name">Immediately Deduction</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="immediately_structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_home_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.home_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.home_allowance</field>
+        <field name="code">Home-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Home Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_transportation_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.transportation_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.transportation_allowance</field>
+        <field name="code">Trans-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Transportation Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_transportation_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.transportation_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.transportation_allowance</field>
+        <field name="code">Trans-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Transportation Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+        <record id="hr_salary_rule_experience_allowance_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.experience_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.experience_allowance</field>
+        <field name="code">بدل 1</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">بدل 1</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+
+    <record id="hr_salary_rule_phone_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.phone_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.phone_allowance</field>
+        <field name="code">بدل 2</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">بدل 2</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+
+    <record id="hr_salary_rule_food_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.food_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.food_allowance</field>
+        <field name="code">بدل 3</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">بدل 3</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+
+    <record id="hr_salary_rule_live_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.live_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.live_allowance</field>
+        <field name="code">Live-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Live Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_end_of_service" model="hr.salary.rule">
+        <field name="name">END OF SERVICE</field>
+        <field name="code">EOS</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=employee.end_of_service != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=employee.end_of_service</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_time_off" model="hr.salary.rule">
+        <field name="name">TIME OFF</field>
+        <field name="code">Time-Off</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=employee.time_off != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=employee.time_off</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_communication_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.communication_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.communication_allowance</field>
+        <field name="code">Comm-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Communication Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_expertise_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.expertise_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.expertise_allowance</field>
+        <field name="code">Exp-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Expertise Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_other_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.other_allowance != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.other_allowance</field>
+        <field name="code">Other-ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Other Allowance</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+
+    <record id="hr_salary_rule_insurance_discount" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.insurance_discount != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.insurance_discount</field>
+        <field name="code">Ins-Discount</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Insurance Discount</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="hr_salary_rule_driver_transportation_allowance" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_driver_transportation_allowance(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_driver_transportation_allowance(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">Driver Trans ALW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Driver Transportation ALW</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+
+    <record id="hr_salary_rule_medical_insurance_deduction" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=employee.fees != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=employee.fees*-1</field>
+        <field name="code">Med_Ins-Deduction</field>
+        <field name="category_id" ref="hr_payroll.DED"/>
+        <field name="name">Medical Insurance Deduction</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="payroll_hr_salary_rule_get_payroll_allow_reward" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_payroll_allow_reward(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_payroll_allow_reward(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">PR-ALW-REW</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Payroll Allowance Reward</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="payroll_hr_salary_rule_get_payroll_allow_overtime" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_payroll_allow_overtime(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_payroll_allow_overtime(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">PR-ALW-OT</field>
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Payroll Allowance Overtime</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="payroll_hr_salary_rule_get_payroll_ded_deduction" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_payroll_deduction_ded(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_payroll_deduction_ded(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">PR-DED-DED</field>
+        <field name="category_id" ref="hr_payroll.DED"/>
+        <field name="name">Payroll Deductions</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="payroll_hr_salary_rule_get_payroll_deduction_late" model="hr.salary.rule">
+        <field name="condition_select">python</field>
+        <field name="condition_python">result=contract.get_payroll_deduction_late(payslip.date_from,payslip.date_to,employee) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result=contract.get_payroll_deduction_late(payslip.date_from,payslip.date_to,employee)</field>
+        <field name="code">PR-DED-LT</field>
+        <field name="category_id" ref="hr_payroll.DED"/>
+        <field name="name">Payroll Deduction Late</field>
+        <field name="sequence" eval="1"/>
+        <field name="struct_id" ref="structure_sa"/>
+    </record>
+    <record id="allow_seq" model="ir.sequence">
+        <field name="name">Allow Sequence</field>
+        <field name="code">allow.seq</field>
+        <field name="padding">6</field>
+        <field name="prefix">/</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="deduction_seq" model="ir.sequence">
+        <field name="name">Deduction Sequence</field>
+        <field name="code">deduction.seq</field>
+        <field name="padding">6</field>
+        <field name="prefix">/</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="policy_seq" model="ir.sequence">
+        <field name="name">Policy Sequence</field>
+        <field name="code">policy.seq</field>
+        <field name="padding">4</field>
+        <field name="prefix">/</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="ir_cron_create_attendance_allowance_ded" model="ir.cron">
+        <field name="name">Create Attendance Allowances and Deductions</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+
+        <field name="state">code</field>
+        <field name="model_id" ref="model_hr_attendance"/>
+        <field name="code">model.create_attendance_allowance_ded()</field>
+    </record>
+    <record id="allow_reason" model="allowded.reason">
+        <field name="name">Reward</field>
+        <field name="type">allow</field>
+    </record>
+    <record id="deduction_reason" model="allowded.reason">
+        <field name="name">Deduction</field>
+        <field name="type">ded</field>
+    </record>
+    <record id="late_reason" model="allowded.reason">
+        <field name="name">Late</field>
+        <field name="type">ded</field>
+    </record>
+    <record id="early_leave_reason" model="allowded.reason">
+        <field name="name">Early Leave</field>
+        <field name="type">ded</field>
+    </record>
+    <record id="overtime_reason" model="allowded.reason">
+        <field name="name">Overtime</field>
+        <field name="type">allow</field>
+    </record>
+
+</odoo>

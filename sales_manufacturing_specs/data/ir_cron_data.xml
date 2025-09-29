@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.cron" id="ir_cron_analytic_asset">
+        <field name="name">Auto-fill Analytic account in deferred revenues</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+        <field name="model_id" ref="account_asset.model_account_asset" />
+        <field name="state">code</field>
+        <field name="code">model.analytic_account_asset_cron()</field>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_stock_analytic">
+        <field name="name">Auto-fill Analytic account in Stock related moves</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+        <field name="model_id" ref="stock.model_stock_move" />
+        <field name="state">code</field>
+        <field name="code">model.auto_fill_analytic_account_cron()</field>
+    </record> 
+    <record model="ir.cron" id="ir_cron_landed_cost">
+        <field name="name">Auto-fill Landed Cost po in account move</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+        <field name="model_id" ref="stock_landed_costs.model_stock_landed_cost" />
+        <field name="state">code</field>
+        <field name="code">model.landed_Cost_po_cron()</field>
+    </record>
+</odoo>

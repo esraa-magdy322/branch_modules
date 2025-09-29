@@ -1,0 +1,27 @@
+
+.btn {
+    font-family: 'bukra','Almarai', sans-serif;
+}
+.login-link{
+  text-decoration: underline;
+  font-weight: bolder !important;
+font-size: 60% !important;
+}
+
+.oe_login_form, .oe_signup_form, .oe_reset_password_form {
+    max-width: 439px !important;
+
+}
+
+.oe_signup_form.golden_fields {
+    max-width: 732px !important;
+
+}
+
+.input-group-append.phone{
+    height: calc(1.5em + 0.5rem + -4px) !important;
+}
+
+.text-golden {
+    color: #c5ab51 !important;
+}

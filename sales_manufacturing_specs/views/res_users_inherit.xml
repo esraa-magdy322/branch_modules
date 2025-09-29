@@ -1,0 +1,33 @@
+<odoo>
+    <record id="res_users_view_form_inherit_view" model="ir.ui.view">
+        <field name="name">res_users_view_form_inherit_view</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="sale_stock.res_users_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_warehouse_id']" position="after">
+                <field name="warehouse_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='Warehouses']" position="after">
+                <group name="Journals" string="Accounting Journals">
+                    <field name="journal_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_users_view_form_preferences_inherit_view" model="ir.ui.view">
+        <field name="name">res_users_view_form_preferences_inherit_view</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="sale_stock.res_users_view_form_preferences"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_warehouse_id']" position="after">
+                <field name="warehouse_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='Warehouses']" position="after">
+                <group name="Journals" string="Accounting Journals">
+                    <field name="journal_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

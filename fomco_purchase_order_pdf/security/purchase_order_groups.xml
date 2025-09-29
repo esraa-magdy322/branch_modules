@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="group_category_purchase_order_pdf_access" model="ir.module.category">
+            <field name="name">Purchase Order PDF Report Access</field>
+            <field name="description">Access control for purchase order PDF reports by branch</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="fomco_purchase_order_report_riyadh_branch_group" model="res.groups">
+            <field name="name">Riyadh Branch</field>
+            <field name="category_id" ref="fomco_purchase_order_pdf.group_category_purchase_order_pdf_access"/>
+        </record>
+
+        <record id="fomco_purchase_order_report_jeddah_branch_group" model="res.groups">
+            <field name="name">Jeddah Branch</field>
+            <field name="category_id" ref="fomco_purchase_order_pdf.group_category_purchase_order_pdf_access"/>
+        </record>
+    </data>
+</odoo>

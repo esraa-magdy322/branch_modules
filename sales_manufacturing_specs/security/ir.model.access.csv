@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_cloth,name.product.cloth,model_product_cloth,,1,1,1,1
+access_product_color,name.product.color,model_product_color,,1,1,1,1
+access_product_pin,name.product.pin,model_product_pin,,1,1,1,1
+access_update_wizard,access_update_wizardaccess_update_wizard,model_update_wizard,,1,1,1,1
+access_stock_sector,access_stock_sector,model_stock_sector,,1,1,1,1
+access_sector_permission,access_sector_permission,model_sector_permission,,1,1,1,1
+access_minaged_details,access_minaged_details,model_minaged_details,,1,1,1,1
+access_update_old_picking,access_update_old_picking,model_update_old_picking,,1,1,1,1

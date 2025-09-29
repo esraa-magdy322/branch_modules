@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="view_partner_city_form" model="ir.ui.view">
+            <field name="name">res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <!--                <xpath expr="//field[@name='vat']" position="before">-->
+                <!--                    <field name="city_id" domain="[('state_id', '=?', state_id)]"/>-->
+                <!--                </xpath>-->
+                <!-- In Odoo 18, using the city_id field from base_address_extended module -->
+                <!-- This maintains the original business logic from Odoo 15 -->
+                <xpath expr="//field[@name='vat']" position="before">
+                    <field name="city_id" domain="[('state_id', '=?', state_id)]" options="{'no_create': True}"/>
+                </xpath>
+                <!-- Make state field required to ensure proper city selection -->
+                <xpath expr="//field[@name='state_id']" position="attributes">
+                    <attribute name="required">True</attribute>
+                </xpath>
+
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

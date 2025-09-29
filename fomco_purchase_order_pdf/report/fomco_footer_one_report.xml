@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="fomco_footer_one_template">
+            <div t-attf-class="footer o_clean_footer" style="border:0 !important">
+                <div class="row mb-1">
+                    <div class="col-12" style="font-size:10px">
+                        تم الاطلاع على الشروط و الاحكام في الخلف
+                    </div>
+                </div>
+                <div class="row mb-1" style="border-top:1px solid black;font-size:14px">
+                    <t t-set="arabic_digits" t-value="'٠١٢٣٤٥٦٧٨٩'" />
+                    <div class="col-12 text-center">
+                        الرقم الموحد :
+                        <span>
+                            <t t-esc="''.join(arabic_digits[int(d)] for d in '920028774')" />
+                        </span>
+                    </div>
+                </div>
+                <div class="row mb-1" dir="rtl">
+                    <div class="col-12 text-center" style="font-size:14px;font-weight:bold">
+                        <pan>
+                            حسابنا في مصرف الراجحي
+                        </pan>
+                        <span dir="ltr">
+                            507-6080-1088-8087 -
+                        </span>
+                        <span> - </span>
+                        <span>
+                            رقم اﻷيبان -
+                        </span>
+                        <span dir="ltr">
+                            SA36-8000-0507-6080-1088-8087
+                        </span>
+                    </div>
+                </div>
+                <div class="row" dir="rtl">
+                    <div class="col-12 text-center" style="font-size:14px;font-weight:bold">
+                        <span>
+                            حسابنا في البنك اﻷهلي
+                        </span>
+                        <span dir="ltr">
+                            15-6000-0069-2105 - 
+                        </span>
+                        <span> - </span>
+                        <span>
+                            رقم اﻷيبان -
+                        </span>
+                        <span dir="ltr">
+                             SA46-1000-0015-6000-0069-2105
+                        </span>
+                    </div>
+                </div>
+             </div>
+        </template>
+    </data>
+</odoo>

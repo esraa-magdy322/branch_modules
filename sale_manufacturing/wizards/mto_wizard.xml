@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mto_wizard" model="ir.ui.view">
+        <field name="name">Manufacturing Wizard</field>
+        <field name="model">mto.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Manufacturing Wizard">
+                <sheet>
+                    <group >
+                        <field name="operation_type_id" required="1"/>
+                        <field name="product_ids_domain" invisible="1"/>
+                        <field name="product_ids" domain="[('id', 'in', product_ids_domain)]" widget="many2many_tags" required="1" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="generate_mo" string="Genrate" type="object" icon="fa-gears" class="btn btn-success"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

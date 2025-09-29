@@ -1,0 +1,47 @@
+<odoo>
+    <record id="country_state_tree_view_inherit" model="ir.ui.view">
+        <field name="name">country_state_tree_view_inherit</field>
+        <field name="model">res.country.state</field>
+        <field name="inherit_id" ref="base.view_country_state_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="replace">
+                <list string="State">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                </list>
+            </xpath>
+        </field>
+    </record>
+    <record id="country_state_form_view_inherit" model="ir.ui.view">
+        <field name="name">country_state_form_view_inherit</field>
+        <field name="model">res.country.state</field>
+        <field name="inherit_id" ref="base.view_country_state_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="city_matrix_ids">
+                    <list editable="bottom">
+                        <field name="rule_id" options="{'no_create': True}"/>
+                        <field name="fees"/>
+                    </list>
+                    <form>
+                        <group>
+                            <field name="rule_id"/>
+                            <field name="fees"/>
+                        </group>
+                    </form>
+                </field>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_work_location_form_view_inherit_view" model="ir.ui.view">
+        <field name="name">hr_work_location_form_view_inherit_view</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='address_id']" position="after">
+                <field name="state_id" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

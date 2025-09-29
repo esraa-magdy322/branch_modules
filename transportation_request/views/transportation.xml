@@ -1,0 +1,142 @@
+<odoo>
+    <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
+    <menuitem id="transportation_menuitem_root" name="Transportation Requests" sequence="20"/>
+
+    <record id="transportation_request_tree_view" model="ir.ui.view">
+        <field name="name">transportation.request.tree.view</field>
+        <field name="model">transportation.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence"/>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="state_id"/>
+                <field name="rule_id"/>
+                <field name="sale_order_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="transportation_request_form_view" model="ir.ui.view">
+        <field name="name">transportation.request.form.view</field>
+        <field name="model">transportation.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_draft"
+                            string="Send"
+                            type="object"
+                            invisible="state != 'draft'"
+                            class="oe_highlight"/>
+                    <!--DM  -->
+                    <button name="action_dm"
+                            string="Accept"
+                            type="object"
+                            class="btn-success"
+                            invisible="is_direct_manager == 0 or state != 'dm'"
+                    />
+                    <button name="action_refuse"
+                            string="Refuse"
+                            type="object"
+                            class="btn-danger"
+                            invisible="is_direct_manager == 0 or state != 'dm'"
+                    />
+                    <!--HR  -->
+                    <button name="action_hr"
+                            string="Accept"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'hr'"
+                            groups="hr.group_hr_manager"/>
+                    <button name="action_refuse"
+                            string="Refuse"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state != 'hr'"
+                            groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,dm,hr,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="state_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="rule_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="is_direct_manager" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="notes"/>
+                            <field name="image" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="transportation_request_action_view" model="ir.actions.act_window">
+        <field name="name">Transportation Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">transportation.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Add New Transportation Request From Here
+            </p>
+        </field>
+    </record>
+    <menuitem id="transportation_request_menuitem" name="Transportation Requests" parent="transportation_menuitem_root"
+              action="transportation_request_action_view" sequence="1"/>
+    <menuitem id="transportation_configuration_menuitem_root" name="Configuration" sequence="2"
+              parent="transportation_menuitem_root"/>
+    <record id="sa_res_country_state_action_server" model="ir.actions.server">
+        <field name="sequence" eval="5"/>
+        <field name="state">code</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_res_country_state"/>
+        <field name="code">action=env['res.country.state'].button_setting()</field>
+        <field name="name">SA States</field>
+    </record>
+    <menuitem id="state_configuration_menuitem" name="SA States" parent="transportation_configuration_menuitem_root"
+              action="sa_res_country_state_action_server" sequence="1"/>
+    <record id="state_rule_tree_view" model="ir.ui.view">
+        <field name="name">state.rule.tree.view</field>
+        <field name="model">state.rule</field>
+        <field name="arch" type="xml">
+            <list string="State Rules">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="state_rule_form_view" model="ir.ui.view">
+        <field name="name">state.rule.form.view</field>
+        <field name="model">state.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="state_rule_action_view" model="ir.actions.act_window">
+        <field name="name">State Rules</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">state.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Add New State Rule From Here
+            </p>
+        </field>
+    </record>
+    <menuitem id="state_rule_menuitem" name="State Rules" parent="transportation_configuration_menuitem_root"
+              action="state_rule_action_view" sequence="2"/>
+</odoo>

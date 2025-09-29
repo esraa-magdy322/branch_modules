@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="po_view_form_inherit_order_type" model="ir.ui.view">
+            <field name="name">purchase.order.form.order.type</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_ref']" position="after">
+                    <field name="order_type" required="1"/>
+                    <field name="p_notes"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="seq_purchase_order_sponge_local" model="ir.sequence">
+            <field name="name">Sponge Local Purchase Order</field>
+            <field name="code">sponge.local</field>
+            <field name="prefix">S1_P</field>
+            <field name="padding">5</field>
+            <field name="order_type">local</field>
+            <field name="company_id" eval="2"/>
+            <!--            <field name="company_id" ref="base.main_company"/>-->
+        </record>
+        <record id="seq_purchase_order_sponge_import" model="ir.sequence">
+            <field name="name">Sponge Import Purchase Order</field>
+            <field name="code">sponge.import</field>
+            <field name="prefix">S2_P</field>
+            <field name="padding">5</field>
+            <field name="order_type">import</field>
+            <field name="company_id" eval="2"/>
+            <!--            <field name="company_id" ref="base.main_company"/>-->
+        </record>
+        <record id="seq_purchase_order_furniture_local" model="ir.sequence">
+            <field name="name">Furniture Local Purchase Order</field>
+            <field name="code">furniture.local</field>
+            <field name="prefix">F1_P</field>
+            <field name="padding">5</field>
+            <field name="order_type">local</field>
+            <field name="company_id" eval="1"/>
+            <!--            <field name="company_id" ref="base.main_company"/>-->
+        </record>
+        <record id="seq_purchase_order_furniture_import" model="ir.sequence">
+            <field name="name">Furniture Import Purchase Order</field>
+            <field name="code">furniture.import</field>
+            <field name="prefix">F2_P</field>
+            <field name="padding">5</field>
+            <field name="order_type">import</field>
+            <field name="company_id" eval="1"/>
+            <!--            <field name="company_id" ref="base.main_company"/>-->
+        </record>
+
+        <record id="seq_purchase_order_sponge_internal" model="ir.sequence">
+            <field name="name">Sponge Internal Purchase Order</field>
+            <field name="code">sponge.internal</field>
+            <field name="prefix">SP_INT</field>
+            <field name="padding">5</field>
+            <field name="order_type">internal</field>
+            <field name="company_id" eval="2"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="seq_purchase_order_furniture_internal" model="ir.sequence">
+            <field name="name">Furniture Internal Purchase Order</field>
+            <field name="code">furniture.internal</field>
+            <field name="prefix">F_INT</field>
+            <field name="padding">5</field>
+            <field name="order_type">internal</field>
+            <field name="company_id" eval="1"/>
+
+            <!--            <field name="company_id" ref="base.main_company"/>-->
+        </record>
+
+    </data>
+</odoo>

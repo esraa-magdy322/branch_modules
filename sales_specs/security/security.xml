@@ -1,0 +1,5 @@
+<odoo>
+    <record id="submit_update_group_id" model="res.groups">
+        <field name="name">Submit Update ( Order Line )</field>
+    </record>
+</odoo>

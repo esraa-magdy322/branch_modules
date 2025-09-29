@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_quotation_tree_with_onboarding_inherit_update_deferred_revenue_status" model="ir.ui.view">
+            <field name="name">view_quotation_tree_with_onboarding_inherit_update_deferred_revenue_status</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_status']" position="after">
+                    <field name="deferred_revenue_status" decoration-success="deferred_revenue_status == 'done'" decoration-info="deferred_revenue_status == 'partial'" decoration-warning="deferred_revenue_status == 'none'" widget="badge" optional="hide"/>
+                    <field name="check_delivery_status" invisible="1"/>
+                    <field name="delivery_status" decoration-success="delivery_status == 'done'" decoration-info="delivery_status == 'partial'" decoration-warning="delivery_status == 'none'" widget="badge" optional="hide"/>
+                    <field name="mo_status" decoration-success="mo_status == 'done'" decoration-warning="mo_status == 'none'" widget="badge" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_sales_order_tree_with_onboarding_inherit_update" model="ir.ui.view">
+            <field name="name">view_sales_order_tree_with_onboarding_inherit_update</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_status']" position="after">
+                    <field name="state" decoration-success="state == 'done'"
+                           decoration-info="state == 'draft'"
+                           widget="badge" optional="hide"/>
+                    <field name="deferred_revenue_status" decoration-success="deferred_revenue_status == 'done'" decoration-info="deferred_revenue_status == 'partial'" decoration-warning="deferred_revenue_status == 'none'" widget="badge" optional="hide"/>
+                    <field name="check_delivery_status" invisible="1"/>
+                    <field name="delivery_status" decoration-success="delivery_status == 'done'" decoration-info="delivery_status == 'partial'" decoration-warning="delivery_status == 'none'" widget="badge" optional="hide"/>
+                    <field name="mo_status" decoration-success="mo_status == 'done'" decoration-warning="mo_status == 'none'" widget="badge" optional="hide"/>
+                    <field name="mrp_status" decoration-success="mrp_status == 'done'" decoration-info="mrp_status == 'partial'" decoration-warning="mrp_status == 'none'" widget="badge" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sales_order_form_mo_view" model="ir.ui.view">
+            <field name="name">sales_order_form_inherit_mo_view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <field name="mo_count" invisible="1"/>
+                    <field name="is_have_done_mrp_qty" invisible="1"/>
+                    <button name="action_open_mo_creation_wizard" invisible="state not in ('sale', 'done')" string="Generate Manufacturing order" type="object"
+                            icon="fa-gears"/>
+                </xpath>
+
+<!--                <xpath expr="//button[@name='action_view_invoice']" position="after">-->
+<!--                    <button name="action_show_mo" type="object" class="oe_stat_button text-success" icon="fa-dropbox"-->
+<!--                           invisible = "mo_count == '0'">-->
+<!--                        <field name="mo_count" string="MO" widget="statinfo"/>-->
+<!--                    </button>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//button[@name='action_confirm'][2]" position="attributes">-->
+<!--                    <attribute name="attrs">{'invisible': [('is_have_done_mrp_qty', '=', False)]}</attribute>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="sales_order_form_inherit_view_update" model="ir.ui.view">
+            <field name="name">sales_order_form_inherit_view_update</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sales_manufacturing_specs.sales_order_form_inherit_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page/field[@name='order_line']/list/field[@name='is_manufacture']" position="after">
+                    <field name="mrp_qty" style="width: 200px !important;"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

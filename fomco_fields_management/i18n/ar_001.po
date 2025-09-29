@@ -1,0 +1,101 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fomco_fields_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-05 05:24+0000\n"
+"PO-Revision-Date: 2025-05-05 05:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fomco_fields_management
+#: model:ir.module.category,description:fomco_fields_management.fomco_fields_management_group_category_access
+msgid "Access control for stock picking can be updated in done state"
+msgstr "يمكن تعديل بعض الحقول في الشحنة حتى بعد تأكيدها"
+
+#. module: fomco_fields_management
+#: model:res.groups,name:fomco_fields_management.fomco_fields_management_allow_update_some_fields_group
+msgid "Allow update stock picking in case done state"
+msgstr "السماح بتعديل الشحنة في حالة التأكيد"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__driver_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Driver"
+msgstr "السائق"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__installer_responsible1_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Installer Responsible 1"
+msgstr "مسؤول التركيب 1"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__installer_responsible2_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Installer Responsible 2"
+msgstr "مسؤول التركيب 2"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__installer_responsible3_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Installer Responsible 3"
+msgstr "مسؤول التركيب 3"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__installer_responsible4_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Installer Responsible 4"
+msgstr "مسؤول التركيب 4"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__license_plate
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "License Plate"
+msgstr "رقم اللوحة"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,help:fomco_fields_management.field_stock_picking__license_plate
+msgid "License plate number of the vehicle (i = plate number for a car)"
+msgstr "رقم لوحة المركبة (مثال: رقم لوحة السيارة)"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__loading_supervisor_partner_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Loading supervisor"
+msgstr "مشرف التحميل"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__salesperson_user_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Sales person"
+msgstr "مندوب المبيعات"
+
+#. module: fomco_fields_management
+#: model:ir.module.category,name:fomco_fields_management.fomco_fields_management_group_category_access
+msgid "Some fields in stock picking can be updated in done state"
+msgstr "يمكن تعديل بعض الحقول في الشحنة حتى بعد تأكيدها"
+
+#. module: fomco_fields_management
+#: model:ir.model,name:fomco_fields_management.model_stock_picking
+msgid "Transfer"
+msgstr "الشحنة"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__truck_number_plate
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Truck number plate"
+msgstr "رقم لوحة الشاحنة"
+
+#. module: fomco_fields_management
+#: model:ir.model.fields,field_description:fomco_fields_management.field_stock_picking__fleet_vehicle_id
+#: model_terms:ir.ui.view,arch_db:fomco_fields_management.fomco_fields_management_stock_picking_inherit_view_search
+msgid "Vehicle"
+msgstr "المركبة"

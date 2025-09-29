@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--     Inherit Form View to Modify it -->
+    <record id="view_hide_validate_btn_form_inh" model="ir.ui.view">
+        <field name="name">view_hide_validate_btn_form_inh</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra']/group/group/field[@name='company_id']" position="after">
+                    <field name="hide_validate"/>
+                    <field name="no_backorder"/>
+            </xpath>
+
+             <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="invisible">hide_validate == True</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="stock_picking_type_form_inh" model="ir.ui.view">
+        <field name="name">stock_picking_type_form_inh</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='auto_show_reception_report']" position="after">
+                    <field name="no_backorder"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

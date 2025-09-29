@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_type_kanban_inherit_axsync" model="ir.ui.view">
+        <field name="name">stock.picking.type.kanban.inheri.axsync</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_kanban_card_manage_settings')]/div[1]" position="after">
+                <div t-if="record.count_picking_draft.raw_value > 0" class="row">
+                    <div class="col-12">
+                        <a name="get_action_picking_tree_draft" type="object">
+                            <field name="count_picking_draft"/>
+                            Draft
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

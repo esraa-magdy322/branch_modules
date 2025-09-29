@@ -1,0 +1,215 @@
+/* Fomco Report Styles for Odoo 18 */
+
+/* Updated font stacks for Odoo 18 */
+.fomco-report {
+    font-family: "Roboto", "Noto Sans", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+}
+
+.fomco-report-ar {
+    font-family: "Tajawal", "Noto Kufi Arabic", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    direction: rtl;
+}
+
+/* Force specific styling on the page */
+.page.fomco-report {
+    padding-top: 0 !important;
+}
+
+/* Special fonts for Fomco header */
+.fomco-title {
+    font-family: "Tajawal", "Noto Kufi Arabic", "Noto Sans Arabic";
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Table styles updated for Odoo 18 to match Image 1 */
+.fomco-table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+.fomco-table th,
+.fomco-table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+    border: 1px solid black;
+    text-align: center;
+}
+
+.fomco-table thead th {
+    vertical-align: middle;
+    border: 1px solid black;
+    background-color: #dde0e2;
+    color: #54394c;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Specific styles for the invoice tables */
+.invoice-header-table {
+    border: 1px solid black;
+    margin-bottom: 10px;
+}
+
+.invoice-header-table td {
+    border: 1px solid black;
+    padding: 3px;
+}
+
+.invoice-header-table .label-cell {
+    text-align: right;
+    font-weight: bold;
+}
+
+.invoice-header-table .value-cell {
+    text-align: center;
+}
+
+/* Product table styling */
+.product-table {
+    border: 1px solid black;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.product-table th {
+    background-color: #dde0e2;
+    color: #54394c;
+    border: 1px solid #54394c;
+    text-align: center;
+    padding: 5px;
+}
+
+.product-table td {
+    border: 1px solid black;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Totals table styling */
+.totals-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.totals-table td {
+    padding: 3px;
+    border-top: 1px solid #dee2e6;
+}
+
+.totals-table .total-label {
+    text-align: right;
+    direction: rtl;
+}
+
+.totals-table .total-value {
+    text-align: left;
+}
+
+/* Updated heading styles for Odoo 18 */
+.fomco-report h1, .fomco-report h2, .fomco-report h3, 
+.fomco-report h4, .fomco-report h5, .fomco-report h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Amount text styles */
+.amount-text {
+    font-weight: bold;
+}
+
+/* For right-to-left text alignment */
+.text-right {
+    text-align: right !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+/* Modern table styles for Odoo 18 */
+.table-sm th,
+.table-sm td {
+    padding: 0.3rem;
+}
+
+/* Updated bootstrap-compatible styles for Odoo 18 */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col, .col-auto, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, 
+.col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.col-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+}
+
+.col-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+/* Additional utility classes */
+.mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.p-3 {
+    padding: 1rem !important;
+}
+
+.border {
+    border: 1px solid #dee2e6 !important;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+/* Print-specific styles */
+@media print {
+    .fomco-report {
+        font-size: 12pt;
+    }
+    
+    .page-break {
+        page-break-before: always;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}

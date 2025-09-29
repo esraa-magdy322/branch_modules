@@ -1,0 +1,15 @@
+<odoo>
+    <record id="sales_order_form_inherit_view_specs" model="ir.ui.view">
+        <field name="name">sales_order_form_inherit_view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sales_manufacturing_specs.sales_order_form_inherit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page/field[@name='order_line']/list/button[@name='update_mrp']" position="replace">
+                <button name="update_mrp" string="Submit Update" type="object" class="oe_highlight"
+                        column_invisible = "parent.is_editable == 'False'"
+                         groups="sales_specs.submit_update_group_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

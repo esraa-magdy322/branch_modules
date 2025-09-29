@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="fomco_delivery_slip_form_report_template">
+            <div class="page" style="font-family: 'Times New Roman', Times, serif;">
+                <div t-attf-class="article">
+                    <div style="width: 100%; padding: 5px; font-size:14px; text-align: center;">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 18%; text-align: start; vertical-align: middle;">
+                                    <img t-att-src="'/fomco_delivery_slip_report_pdf/static/description/icon.jpg'" height="100" width="100"/>
+                                </td>
+                                <td style="width: 5%;"/>
+                                <td style="width: 54%; text-align: center; vertical-align: middle">
+                                    <h1 style="background-color:#30c381;color: #fff;padding:10px">سند استلام عميل</h1>
+                                </td>
+                                <td style="width: 7%;"/>
+                                <td style="width: 16%; padding: 25px 0 40px; text-align: start; vertical-align: middle; direction: rtl; background-color: #444b5a; color: #ffffff; position: absolute; top: 0; right: 0; border-bottom-left-radius: 130px;">
+                                    <h1 style="">فومكو</h1>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <br/>
+                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <span style="font-weight:bold">التاريخ: </span>
+                                        <span>
+                                            <t t-esc="o.create_date.strftime('%Y-%m-%d %H:%M')"/>
+                                        </span>
+                                    </p>
+                                </td>
+                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <span style="font-weight:bold">رقم الفاتورة </span>
+                                        <t t-if="o.sale_id.invoice_ids">
+                                            <span>
+                                                (<t t-esc="o.sale_id.name"/>)
+                                            </span>
+                                        </t>
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <br/>
+                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 55%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <span>اسم العميل: </span>
+                                        <span>
+                                            <t t-esc="o.partner_id.name"/>
+                                        </span>
+                                    </p>
+                                </td>
+                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <span>رقم الجوال: </span>
+                                    </p>
+                                </td>
+                                <td style="width: 30%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <t t-set="arabic_digits" t-value="'٠١٢٣٤٥٦٧٨٩'" />
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '1')" />-
+                                        </span>
+                                        <span>
+                                            <t t-esc="o.partner_id.phone"/>
+                                        </span>
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 70%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <span>عنوان العميل: </span>
+                                        <span>
+                                            <t t-esc="o.partner_id.country_id.name"/>-<t t-esc="o.partner_id.state_id.name"/>-<t t-esc="o.partner_id.city"/>-<t t-esc="o.partner_id.street"/>
+                                        </span>
+                                    </p>
+                                </td>
+                                <td style="width: 30%; text-align: start; vertical-align: middle;">
+                                    <p>
+                                        <t t-set="arabic_digits" t-value="'٠١٢٣٤٥٦٧٨٩'" />
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '2')" />-
+                                        </span>
+                                        <span>
+                                            <t t-esc="o.partner_id.mobile"/>
+                                        </span>
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <br/>
+                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 95%; text-align: start; vertical-align: middle;">
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 71%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        هل تم استلام الاصناف كما هو موضح بالبيان أعلاه و مطابقة للفاتورة.
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>نعم</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>لا</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 71%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        هل تم استلام البضاعة بشكل سليم.
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>نعم</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>لا</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 58%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        مدى رضاك عن دقة و اتقان التركيب:
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>راضي</span>
+                                                </td>
+                                                <td style="width: 15%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>غير راضي</span>
+                                                </td>
+                                                <td style="width: 11%; text-align: start; vertical-align: middle;"/>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 58%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        مدى رضاك عن التنظيف بعد التركيب.
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>راضي</span>
+                                                </td>
+                                                <td style="width: 15%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>غير راضي</span>
+                                                </td>
+                                                <td style="width: 11%; text-align: start; vertical-align: middle;"/>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 58%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        تقييم العميل لفريق التوصيل و التركيب.
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>ممتاز</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>جيد</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>سيئ</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 58%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        تقييم العميل للبائع:
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>ممتاز</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>جيد</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>سيئ</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 3%; text-align: start; vertical-align: middle;">
+                                                    <p style="width: 12px;height: 18px;background: #383e45;"/>
+                                                </td>
+                                                <td style="width: 58%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        تقييم العميل لخدمة العملاء:
+                                                    </p>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>ممتاز</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>جيد</span>
+                                                </td>
+                                                <td style="width: 13%; text-align: start; vertical-align: middle;">
+                                                    <span style="border: 1px solid #383e45;padding: 2px 12px;border-radius: 4px;margin-left: 8px;"/>
+                                                    <span>سيئ</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%; padding: 5px;text-align:start;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 55%; text-align: start; vertical-align: middle;"/>
+                                                <td style="width: 30%; text-align: center; vertical-align: middle;">
+                                                    <p style="color:red;font-size: 22px;font-weight: 700;margin:0">يسعدنا تقييمك</p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%; padding: 5px; font-size:14px; text-align: center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+                                            <tr style="height: 220px;">
+                                                <td style="width: 55%; vertical-align: top;">
+                                                    <div style="padding:2px; height: 100%;">
+                                                        <p style="height: 43px; border: 1px solid; background: #edeadc; margin:0;"></p>
+                                                        <p style="height: 43px; border: 1px solid; background: #edeadc; margin:0;"></p>
+                                                        <p style="height: 43px; border: 1px solid; background: #edeadc; margin:0;"></p>
+                                                        <p style="height: 43px; border: 1px solid; background: #edeadc; margin:0;"></p>
+                                                        <p style="height: 38px; border: 1px solid; margin:0;"></p>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 30%; text-align: center; vertical-align: middle;">
+                                                    <img t-att-src="'/fomco_delivery_slip_report_pdf/static/src/img/qr_code.jpeg'" height="220" width="220"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;font-size:16px;text-align:start;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 100%; text-align: center; vertical-align: middle;">
+                                                    <p  style="font-weight:bold;margin:0">
+                                                        (الشركة غير مسؤولة عن اي خلل أو نقص يحدث بعد توقيع العميل على سند التسليم)
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <br/>
+                                    <div style="width: 100%;font-size:20px;text-align:center;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>اسم العميل: </span>
+                                                        <span>
+                                                            <t t-esc="o.partner_id.name"/>
+                                                        </span>
+                                                    </p>
+                                                </td>
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>اسم البائع: </span>
+                                                        <span>
+                                                            <t t-esc="o.salesperson_user_id.name"/>
+                                                        </span>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr style="margin-top:5px">
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>التوقيع: </span>
+                                                        <span>----------------------------------</span>
+                                                    </p>
+                                                </td>
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>اسم السائق: </span>
+                                                        <span>
+                                                            <t t-esc="o.driver_id.name"/>
+                                                        </span>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr style="margin-top:5px">
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>وقت و ساعة التسليم: </span>
+                                                        <span>(&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;)</span>
+                                                        <span style="font-size:11px">الرجاء كتابة الوقت</span>
+                                                    </p>
+                                                </td>
+                                                <td style="width: 50%; text-align: start; vertical-align: middle;">
+                                                    <p>
+                                                        <span>رقم السيارة: </span>
+                                                        <span>
+                                                            <t t-esc="o.truck_number_plate"/>
+                                                        </span>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="width: 100%;text-align:start;direction:rtl">
+                                        <table style="width: 100%; border-collapse: collapse;" class="">
+                                            <tr>
+                                                <td style="width: 40%; text-align: center; vertical-align: middle;"/>
+                                                <td style="width: 60%; background-color: #444b5a; color:#fff; padding:5px; text-align: center; vertical-align: middle;font-size:17px">
+                                                    <p  style="margin:0;padding:0">
+                                                        السجل التجاري 4030250072 الترخيص الصناعي 25673
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+
+                                <td style="width: 5%; vertical-align: bottom;">
+                                    <img t-att-src="'/fomco_delivery_slip_report_pdf/static/src/img/vertical.png'"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="width: 100%;text-align:start;direction:rtl">
+                        <table style="width: 100%; border-collapse: collapse;" class="">
+                            <tr>
+                                <td style="width: 10%; text-align: center; vertical-align: middle;"/>
+                                <td style="width: 90%;background-color:#30c381;color: #fff; padding:5px; text-align: center; vertical-align: middle;font-size:19px">
+                                    <p style="margin:0">
+                                        <t t-set="arabic_digits" t-value="'٠١٢٣٤٥٦٧٨٩'" />
+                                        <span>رقم المبنى</span>
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '2780')" />
+                                        </span>
+                                        <span>الرمز البريدي</span>
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '22772')" />
+                                        </span>
+                                        <span>الرقم الاضافي</span>
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '7078')" />
+                                        </span>
+                                        <span>الوحدة</span>
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '1')" />
+                                        </span>
+                                        <span>الرقم الموحد</span>
+                                        <span>
+                                            <t t-esc="''.join(arabic_digits[int(d)] for d in '920028774')" />
+                                        </span>
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </data>
+</odoo>

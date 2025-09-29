@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+wk_mottasl_template,wk_mottasl_template,model_wk_mottasl_template,,1,0,0,1
+wk_fields_mapping,wk_fields_mapping,model_wk_fields_mapping,,1,1,1,1
+wk_send_manual_message,wk_send_manual_message,model_manual_message_wizard,,1,1,1,1

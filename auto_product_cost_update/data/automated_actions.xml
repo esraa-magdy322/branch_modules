@@ -1,0 +1,33 @@
+<odoo>
+    <record id="ir_server_action_product_update" model="ir.actions.server">
+        <field name="name">Bom Cost Update After Product Update</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="state">code</field>
+        <field name="code">if record.is_have_cmp_pr_fr_bom_cron:
+            record.button_bom_cost()
+        </field>
+    </record>
+
+    <record id="auto_action_after_product_update" model="base.automation">
+        <field name="name">Bom Cost Update After Product Update</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="trigger">on_write</field>
+        <field name="action_server_ids" eval="[(4, ref('ir_server_action_product_update'))]" />
+    </record>
+
+    <record id="ir_server_action_product_template_update" model="ir.actions.server">
+        <field name="name">Bom Cost Update After Product Template Update</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="state">code</field>
+        <field name="code">if record.is_have_cmp_pr_fr_bom_cron:
+            record.button_bom_cost()
+        </field>
+    </record>
+
+    <record id="auto_action_after_product_template_update" model="base.automation">
+        <field name="name">Bom Cost Update After Product Template Update</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="action_server_ids" eval="[(4, ref('ir_server_action_product_template_update'))]" />
+    </record>
+</odoo>

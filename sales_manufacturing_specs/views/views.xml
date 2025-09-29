@@ -1,0 +1,41 @@
+<odoo>
+    <record id="colors_action_view" model="ir.actions.act_window">
+        <field name="name">Product Legs</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.color</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                You can add new color from here
+            </p>
+        </field>
+    </record>
+    <menuitem id="color_menuitem_id" name="Product Legs" parent="sale.menu_sale_config" action="colors_action_view"
+              sequence="101"/>
+    <record id="pins_action_view" model="ir.actions.act_window">
+        <field name="name">Product Pins</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.pin</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                You can add new Pin from here
+            </p>
+        </field>
+    </record>
+    <menuitem id="pin_menuitem_id" name="Product Pins" parent="sale.menu_sale_config" action="pins_action_view"
+              sequence="101"/>
+    <record id="cloths_action_view" model="ir.actions.act_window">
+        <field name="name">Product Cloths</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.cloth</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                You can add new cloth from here
+            </p>
+        </field>
+    </record>
+<!--    <menuitem id="cloth_menuitem_id" name="Product Cloths" parent="sale.menu_sale_config" action="cloths_action_view"-->
+<!--              sequence="100"/>-->
+</odoo>
